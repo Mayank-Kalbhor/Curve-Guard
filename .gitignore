@@ -4,3 +4,7 @@ __pycache__/
 .env*
 /data/
 /outputs/logs/
+node_modules/
+frontend/dist/
+.runtime/
+*.log

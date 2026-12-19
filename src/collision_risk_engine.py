@@ -35,19 +35,21 @@ def arrival_window(vehicle):
         vehicle.length_m
     ]
 
-    if not all(math.isfinite(v) for v in values):
+    if not all(isinstance(v, (float, int)) and math.isfinite(v) for v in values):
         return None
 
     if not vehicle.reliable:
         return None
 
+    if vehicle.length_m <= 0 or vehicle.speed_kmh < 0:
+        return None
+    if vehicle.distance_m < -(CONFLICT_LENGTH_M + vehicle.length_m):
+        return None
+    if vehicle.distance_m <= 0:
+        if vehicle.speed_mps < MIN_SPEED_MPS or not vehicle.approaching:
+            return 0.0, math.inf
+        return 0.0, (vehicle.distance_m + CONFLICT_LENGTH_M + vehicle.length_m) / vehicle.speed_mps
     if vehicle.speed_mps < MIN_SPEED_MPS:
-        return None
-
-    if vehicle.distance_m < 0:
-        return None
-
-    if vehicle.length_m <= 0:
         return None
 
     arrival = vehicle.distance_m / vehicle.speed_mps
@@ -86,7 +88,14 @@ def assess_collision(a, b):
     if not a.reliable or not b.reliable:
         return result
 
-    if not a.approaching or not b.approaching:
+    for v in (a, b):
+        if not all(isinstance(x, (float, int)) and math.isfinite(x)
+                   for x in (v.speed_kmh, v.distance_m, v.length_m)):
+            return result
+        if v.speed_kmh < 0 or v.length_m <= 0:
+            return result
+    if any(v.distance_m < -(CONFLICT_LENGTH_M + v.length_m)
+           or (v.distance_m > 0 and not v.approaching) for v in (a, b)):
 
         result.update(
             risk_level="LOW",
@@ -115,9 +124,7 @@ def assess_collision(a, b):
         arrival_difference_s=round(
             abs(entry_a - entry_b), 3
         ),
-        occupancy_overlap_s=round(
-            max(0.0, overlap), 3
-        )
+        occupancy_overlap_s=round(max(0.0, overlap), 3) if math.isfinite(overlap) else None
     )
 
     if max(entry_a, entry_b) > WARNING_HORIZON_S:
