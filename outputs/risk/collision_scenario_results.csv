@@ -1,0 +1,7 @@
+camera_a,camera_b,track_a,track_b,speed_a_kmh,speed_b_kmh,distance_a_m,distance_b_m,arrival_a_s,arrival_b_s,arrival_difference_s,occupancy_overlap_s,risk_level,warning,message,scenario,expected_risk,test_passed
+camera_A,camera_B,1,2,36,45,40,50,4.0,4.0,0.0,1.0,HIGH,True,Predicted conflict-zone overlap,Simultaneous arrival,HIGH,True
+camera_A,camera_B,3,4,36,36,20,70,2.0,7.0,5.0,0.0,LOW,False,No predicted temporal conflict,Different arrival times,LOW,True
+camera_A,camera_B,5,6,36,36,30,48,3.0,4.8,1.8,0.0,MEDIUM,True,Insufficient temporal separation,Near conflict,MEDIUM,True
+camera_A,camera_B,7,8,36,36,30,30,,,,,LOW,False,No approaching pair detected,Vehicle moving away,LOW,True
+camera_A,camera_B,9,10,36,36,30,30,,,,,UNKNOWN,True,Motion information unavailable,Unreliable measurement,UNKNOWN,True
+camera_A,camera_B,11,12,36,36,150,150,15.0,15.0,0.0,1.25,MONITOR,False,Outside prototype warning horizon,Distant approaching vehicles,MONITOR,True

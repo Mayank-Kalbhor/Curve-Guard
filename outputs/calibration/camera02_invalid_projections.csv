@@ -1,0 +1,1 @@
+camera_id,frame_id,timestamp_seconds,track_id,class_id,class_name,confidence,x1,y1,x2,y2,ground_x_px,ground_y_px,world_x_m,world_y_m,world_z_m,distance_from_camera_m,reprojection_error_px,projection_valid

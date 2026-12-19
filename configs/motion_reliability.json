@@ -1,0 +1,12 @@
+{
+    "camera_id": "camera01",
+    "preferred_distance_m": 50.0,
+    "maximum_reliable_distance_m": 75.0,
+    "maximum_caution_distance_m": 100.0,
+    "preferred_fit_residual_m": 0.3,
+    "maximum_fit_residual_m": 0.6,
+    "minimum_heading_speed_kmh": 5.0,
+    "minimum_track_history_seconds": 1.0,
+    "maximum_frame_gap": 3,
+    "fps": 15
+}

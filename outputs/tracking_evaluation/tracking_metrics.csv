@@ -1,0 +1,2 @@
+,num_frames,num_unique_objects,mota,motp,idf1,idp,idr,precision,recall,num_switches,num_false_positives,num_misses,mostly_tracked,mostly_lost,num_fragmentations
+ByteTrack_Camera01,900,27,-0.734412265758092,0.18377888440853865,0.32818128994770485,0.2490299823633157,0.4810902896081772,0.31243386243386245,0.6035775127768314,57,7797,2327,8,2,121
