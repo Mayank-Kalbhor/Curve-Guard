@@ -11,28 +11,41 @@ class Integration(unittest.TestCase):
     def test_endpoints(self):
         for endpoint in ("health","scenarios","test-results","model-metrics","simulation-summary","cameras","videos"):
             self.assertEqual(api.get("/api/"+endpoint).status_code,200)
-        self.assertEqual(api.post("/api/simulate",json=scenarios[0].model_dump()).json()[40]["cars"][0]["phase"],"In zone")
+        self.assertEqual(api.post("/api/simulate",json=scenarios[0].model_dump()).json()[150]["cars"][0]["phase"],"In zone")
 
     def test_scenarios(self):
         for scene,mode in zip(scenarios,["COLLISION_WARNING","MONITORING","COLLISION_WARNING","ROAD_HAZARD",
                 "ROAD_HAZARD","ROAD_HAZARD","COLLISION_WARNING","MONITORING","SYSTEM_CAUTION","MONITORING"]):
-            f=assess(scene)
+            frames=simulate(scene)
+            first=frames[0]
+            self.assertTrue(all(c["position"]>first["camera"] for c in first["cars"]))
+            self.assertGreater(first["camera"],first["signal"])
+            if mode!="SYSTEM_CAUTION":
+                self.assertEqual(first["warning"]["light"],"OFF")
+            f=next((x for x in frames if x["warning"]["light"]!="OFF"),first)
+            if scene==scenarios[-1]:
+                self.assertEqual(f["time"],16)
+                continue
+            if mode in ("COLLISION_WARNING","ROAD_HAZARD"):
+                for car in f["cars"]:
+                    self.assertLessEqual(car["position"],f["camera"])
+                    self.assertGreater(car["position"]-f["signal"],car["stop"])
             self.assertEqual(f["warning"]["mode"],mode)
             if mode=="COLLISION_WARNING":
                 self.assertEqual([x["light"] for x in f["lights"].values()],["FLASHING_AMBER"]*2)
         for i,label in enumerate(["SHARP TURN","DEAD END","OVERSPEED"],3):
-            self.assertIn(label,assess(scenarios[i])["warning"]["message"])
-        self.assertEqual(assess(scenarios[-1],7)["risk"],"HIGH")
-        self.assertEqual(assess(scenarios[2])["risk"],"MEDIUM")
+            self.assertIn(label,assess(scenarios[i],100*3.6/scenarios[i].tracks[0].speed)["warning"]["message"])
+        self.assertEqual(assess(scenarios[-1],16)["risk"],"HIGH")
+        self.assertEqual(assess(scenarios[2],9)["risk"],"MEDIUM")
 
     def test_zone(self):
         frames=simulate(scenarios[0])
         for f in frames:
             for c in f["cars"]:
                 self.assertEqual(c["phase"]=="In zone",-12.5<=c["position"]<=0)
-        self.assertEqual(frames[50]["risk"],"HIGH")
-        self.assertEqual(frames[51]["risk"],"LOW")
-        self.assertEqual(frames[53]["warning"]["light"],"OFF")
+        self.assertEqual(frames[160]["risk"],"HIGH")
+        self.assertEqual(frames[161]["risk"],"LOW")
+        self.assertEqual(frames[163]["warning"]["light"],"OFF")
 
     def test_missing_stale_stationary_multiple(self):
         a=Track(side="A",speed=0,distance=-1)

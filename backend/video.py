@@ -18,6 +18,7 @@ CAMERAS = ["camera01","camera02"]
 def raw(cam):
     return Path("data/raw/RoundaboutHD")/("imagesc0"+cam[-2:])
 sources = {c:ROOT/raw(c)/"video.mp4" for c in CAMERAS}
+sources["egm"]=TEMP/"egm.mp4"
 jobs = {}
 pool = ThreadPoolExecutor(1)
 columns = "camera_id frame_id timestamp_seconds track_id class_id class_name confidence x1 y1 x2 y2 ground_x_px ground_y_px".split()

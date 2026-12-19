@@ -1,0 +1,47 @@
+mode,scenario,time,approach,beam,result
+ir,simultaneous,0,A,outer,pending
+ir,simultaneous,0,B,outer,pending
+ir,simultaneous,0.5,A,inner,Toward 36.00 km/h
+ir,simultaneous,0.5,B,inner,Toward 36.00 km/h
+ir,simultaneous,5.75,A,exit,Exit verified
+ir,simultaneous,5.75,B,exit,Exit verified
+camera+ir,simultaneous,0,B,outer,pending
+camera+ir,simultaneous,0.5,B,inner,Toward 36.00 km/h
+camera+ir,simultaneous,5.75,B,exit,Exit verified
+ir,missing-exit,0,A,outer,pending
+ir,missing-exit,0,B,outer,pending
+ir,missing-exit,0.5,A,inner,Toward 36.00 km/h
+ir,missing-exit,0.5,B,inner,Toward 36.00 km/h
+ir,missed,0,A,outer,pending
+ir,missed,0,B,outer,pending
+ir,ambiguous,0,A,outer,pending
+ir,ambiguous,0,B,outer,pending
+ir,ambiguous,0.1,A,outer,Ambiguous matching
+ir,ambiguous,0.1,B,outer,Ambiguous matching
+ir,ambiguous,0.5,A,inner,Ignored after Ambiguous matching
+ir,ambiguous,0.5,B,inner,Ignored after Ambiguous matching
+ir,ambiguous,5.75,A,exit,Ignored after Missing trigger
+ir,ambiguous,5.75,B,exit,Ignored after Missing trigger
+ir,duplicate,0,A,outer,pending
+ir,duplicate,0,B,outer,pending
+ir,duplicate,0.001,A,outer,Duplicate trigger
+ir,duplicate,0.001,B,outer,Duplicate trigger
+ir,duplicate,0.5,A,inner,Ignored after Duplicate trigger
+ir,duplicate,0.5,B,inner,Ignored after Duplicate trigger
+ir,duplicate,5.75,A,exit,Ignored after Missing trigger
+ir,duplicate,5.75,B,exit,Ignored after Missing trigger
+ir,multiple,0,A,outer,pending
+ir,multiple,0,B,outer,pending
+ir,multiple,0.5,A,inner,Toward 36.00 km/h
+ir,multiple,0.5,B,inner,Toward 36.00 km/h
+ir,multiple,3.125,A,outer,pending
+ir,multiple,3.75,A,inner,Toward 28.80 km/h
+ir,multiple,5.75,A,exit,Exit verified
+ir,multiple,5.75,B,exit,Exit verified
+ir,multiple,10.3125,A,exit,Exit verified
+ir,change-speed,0,A,outer,pending
+ir,change-speed,0,B,outer,pending
+ir,change-speed,0.5,A,inner,Toward 36.00 km/h
+ir,change-speed,0.5,B,inner,Toward 36.00 km/h
+ir,change-speed,5.75,B,exit,Exit verified
+ir,change-speed,7.75,A,exit,Exit verified

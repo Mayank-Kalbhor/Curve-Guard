@@ -5,10 +5,18 @@ import cv2
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from . import video as v
+from .hybrid_api import router as hybrid_router
+from .emergency_api import router as emergency_router
+from .atlas_api import router as atlas_router
 from .simulation import Scene, scenarios, assess, simulate
 from .video import OUT, TEMP, CAMERAS, rows
 
 app=FastAPI(title="CurveGuard AI")
+from .control import router as control_router
+app.include_router(control_router)
+app.include_router(hybrid_router)
+app.include_router(emergency_router)
+app.include_router(atlas_router)
 
 @app.get("/api/health")
 def health()->dict[str,str]:

@@ -1,0 +1,32 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'msedge'})
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:1080}})
+ page.setDefaultTimeout(40000)
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto(process.env.CURVE_URL||'http://127.0.0.1:5173')
+ const click=name=>page.getByRole('button',{name,exact:true}).click()
+ await click('Emergency SOS')
+ await click('Run scenario')
+ await page.locator('img[alt="Incident evidence"]').waitFor()
+ await page.locator('video').filter({visible:true}).evaluate(v=>{v.muted=true;return v.play()})
+ await click('Verify incident')
+ await page.getByText('Simulated response options').waitFor()
+ await page.screenshot({path:'.runtime/emergency.png',fullPage:true})
+ await click('Simulate SOS')
+ await click('Acknowledge')
+ await click('Mark responding')
+ await click('Resolve')
+ await page.getByText(/RESOLVED · local-demo/).waitFor()
+ await page.screenshot({path:'.runtime/resolved.png',fullPage:true})
+ await page.getByLabel('Analysis input').selectOption('sensor')
+ await click('Run scenario')
+ await page.getByText(/Sensor report only/).waitFor()
+ await page.setViewportSize({width:390,height:844})
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await page.screenshot({path:'.runtime/sensor.png',fullPage:true})
+ assert.deepEqual(errors,[])
+ console.log('Emergency browser workflow passed')
+}finally{await browser.close()}

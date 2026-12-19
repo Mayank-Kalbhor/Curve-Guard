@@ -1,0 +1,20 @@
+CurveGuard | Illustrative deployment plan
+Maximize illustrative site utility within budget. Costs in INR are editable assumptions.
+Source: © OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright
+Field verification and professional design required.
+Period 3 years | Budget INR 600000
+Installation 420000 | Protection 40000 | Maintenance 126000
+Total 586000 | Remaining 14000 | Deferred 0
+id,priority,score,point,reason,preferred,tier,configuration,utility,install,maintenance,protection,total
+921898936-8,1,40.03,"[79.9302989, 23.1807371]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",3,2,Outdoor radar and warning lights,41.025,75000,22500,8000,105500
+921902808-7,2,38.82,"[79.932106, 23.1797893]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",3,2,Outdoor radar and warning lights,40.032,75000,22500,8000,105500
+921916631-4,3,37.86,"[79.9379393, 23.1638695]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,2,Outdoor radar and warning lights,39.245,75000,22500,8000,105500
+1100595416-2,4,36.43,"[79.9334944, 23.1801356]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,2,Outdoor radar and warning lights,38.073,75000,22500,8000,105500
+1100595416-1,5,35.92,"[79.9331955, 23.1795389]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",21.123,15000,4500,1000,20500
+921916631-6,6,35.69,"[79.9380288, 23.1641499]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",21.017,15000,4500,1000,20500
+1118064941-5,7,34.99,"[79.9308726, 23.170666]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",20.695,15000,4500,1000,20500
+921900321-6,8,34.81,"[79.930497, 23.1773016]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",20.613,15000,4500,1000,20500
+925258299-6,9,34.74,"[79.922871, 23.1713867]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",20.58,15000,4500,1000,20500
+1130838052-3,10,34.49,"[79.9340638, 23.1756883]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",20.465,15000,4500,1000,20500
+921916629-5,11,33.77,"[79.939139, 23.1637134]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",20.134,15000,4500,1000,20500
+921919758-11,12,33.71,"[79.9301902, 23.1732056]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",2,1,"Passive signs, reflectors and GPS",20.107,15000,4500,1000,20500

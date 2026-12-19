@@ -4,6 +4,14 @@
 
 CurveGuard demonstrates a roadside warning concept for obstructed curves, turns and dead ends. Drivers would see amber signals on the approaches without installing an app. This is a local research and presentation prototype.
 
+## Hackathon release
+
+Open **Overview → Start guided demo**. Review the synthetic camera and radar readings, arrival times and simulated amber signals. Verify the scripted incident, generate a local SOS, acknowledge, respond and resolve. No messages leave the application. Reloading resumes an open exercise.
+
+Explore **Hybrid Sensors** for failover and **Emergency SOS** for separate recorded-video review. In **GeoRisk and Planner**, choose the offline Jabalpur snapshot and compare illustrative costs. Try **Infrastructure Monitoring** and **Driver Assistance** for simulated faults and GPS playback.
+
+[Release audit and reproduction](docs/RELEASE.md) · [Screening](docs/GEORISK.md) · [Planning](docs/DEPLOYMENT_PLANNER.md) · [Sentinel](docs/INFRASTRUCTURE_MONITORING.md) · [Drive](docs/GPS_HAZARD_WARNINGS.md) · [Accident model limitations](outputs/accidents/evaluation.md)
+
 ## Start on Windows
 
 In PowerShell, from C:\blind-corner-ai on the configured machine, run
@@ -27,27 +35,27 @@ npm ci --prefix frontend
 .\start_curveguard.ps1
 ```
 
-The repository includes saved outputs and weights. Real calibrated sample inference and the integration test require the existing authorized RoundaboutHD files in data/raw/RoundaboutHD/imagesc001 and imagesc002, each with video.mp4 and geo-mapping/cam01_fitted_cam.json or cam02_fitted_cam.json respectively. Raw data is excluded. Keep camera files paired with their original calibration. The app never downloads training data or retrains models.
+The repository includes saved outputs and YOLO weights. Accident checkpoints and source recordings are separate. See [accident setup](docs/ACCIDENT_DETECTION.md). Real calibrated sample inference and the integration test require the existing authorized RoundaboutHD files in data/raw/RoundaboutHD/imagesc001 and imagesc002, each with video.mp4 and geo-mapping/cam01_fitted_cam.json or cam02_fitted_cam.json respectively. Raw data is excluded. Keep camera files paired with their original calibration. The app never downloads training data or retrains models.
 
 ## Presentation guide
 
-1. **Live Demo** starts paused. Select a scenario and play or scrub the timeline. Try reduced flashing, playback speed and custom parameters. Positions use signed front-bumper distances. The 8 m zone stays occupied until the 4.5 m vehicle clears it. Long straight sections compress visually beyond 24 m from the midpoint. The display uses simulated ground truth even during camera failure, with measurements marked unavailable.
+1. **Collision Prevention** starts paused. Select a scenario and play or scrub the timeline. Try reduced flashing, playback speed and custom parameters. Positions use signed front-bumper distances. The 8 m zone stays occupied until the 4.5 m vehicle clears it. The schematic compresses long straights. Cameras start tracking 100 m before the entrance. Signals stand 12 m before it and are assumed visible upstream. These are demonstration settings, not surveyed sight distances. The display uses simulated ground truth even during camera failure, with measurements marked unavailable.
 2. **AI Video Analysis** shows recorded tracks and CSV samples from separate roundabouts. First playback transcodes to H.264. New inference accepts calibrated samples or a local MP4, MOV, WebM or AVI up to 250 MiB. Select the first 1–300 seconds. Uploads provide detection, track IDs, class confidence and trails only. Use a six-second or longer calibrated sample for motion history.
-3. **Test Results** reads existing evaluation tables and the original six simulation runs from outputs. These runs predate the combined controller.
-4. **About System** outlines the architecture and deployment limits.
+3. **Evaluation and Reports** reads existing evaluation tables and the original six simulation runs from outputs. These runs predate the combined controller.
+4. The **About CurveGuard AI** section in reports outlines the architecture and deployment limits.
 
-| Scenario | A (m, km/h) | B (m, km/h) | Expected initial behavior |
+| Scenario | A (m, km/h) | B (m, km/h) | Expected behavior during playback |
 |---|---|---|---|
-| Simultaneous | 40, 36 | 50, 45 | Flashing on both sides |
-| Separated | 20, 24 | 62, 24 | Monitor |
-| Near collision | 30, 36 | 48, 36 | Buffered conflict |
-| Sharp turn at night | 40, 18 | — | Steady turn warning |
-| Dead end at night | 36, 12 | — | Steady dead-end warning |
-| Daytime sharp turn | 50, 54 | — | Steady overspeed warning |
-| Night conflict | 40, 36 | 50, 45 | Collision takes priority |
-| Normal | 40, 24 | — | Monitor |
-| Camera failure | 40, 36 | 50, 45 | Caution |
-| Distant vehicles | 150, 36 | 150, 36 | Monitor until 8 seconds remain |
+| Simultaneous | 150, 36 | 187.5, 45 | Flashing on both sides |
+| Separated | 150, 24 | 192, 24 | Monitor |
+| Near collision | 150, 36 | 168, 36 | Buffered conflict |
+| Sharp turn at night | 150, 18 | — | Steady turn warning |
+| Dead end at night | 150, 12 | — | Steady dead-end warning |
+| Daytime sharp turn | 150, 54 | — | Steady overspeed warning |
+| Night conflict | 150, 36 | 187.5, 45 | Collision takes priority |
+| Normal | 150, 24 | — | Monitor |
+| Camera failure | 150, 36 | 187.5, 45 | Caution |
+| Distant vehicles | 240, 36 | 240, 36 | Monitor until 8 seconds remain |
 
 Other than marked exceptions the scenarios use daytime blind corners. Simulation uses constant speed at 0.1 s intervals, caps custom playback at 90 s and stops a dead-end vehicle at the boundary without modeling deceleration. The assessment API accepts multiple tracks per approach. Explicit single mode distinguishes a one-vehicle demonstration from missing data. Measurements older than one second trigger caution. An unlit signal is no guarantee of safety.
 

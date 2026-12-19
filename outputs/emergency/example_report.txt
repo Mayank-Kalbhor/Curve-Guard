@@ -1,0 +1,308 @@
+CurveGuard AI | LOCAL DEMONSTRATION | NO EXTERNAL DISPATCH
+
+Source times are relative seconds. Absolute event time is unknown unless supplied.
+
+A model score is not an accident probability. Operator actions are local demo decisions.
+
+Id  c720ad753e014d33a419e9d4613f30ee
+
+Created  2026-12-19T09:49:52.385810+00:00
+
+Detected At  2026-12-19T09:49:52.385810+00:00
+
+Event Time Seconds  5.0
+
+Event Utc  Unavailable
+
+Source  camera
+
+Device Id  synthetic-A
+
+Location Id  demo-bend
+
+Location  {
+  "location_id": "demo-bend",
+  "road_name": "Synthetic blind corner",
+  "latitude": null,
+  "longitude": null,
+  "approaches": {},
+  "devices": [],
+  "conflict_zone": "demo-bend",
+  "demonstration": true,
+  "navigation": null
+}
+
+Simulated  True
+
+Category  HIGH_CONFIDENCE_CANDIDATE
+
+Verification  OPERATOR_CONFIRMED
+
+Vehicles  [
+  {
+    "observation_id": "radar-A1-50",
+    "vehicle_id": "A1",
+    "device_id": "radar-A",
+    "source": "radar",
+    "simulated": true,
+    "location_id": "demo-bend",
+    "approach": "A",
+    "timestamp": 5.0,
+    "speed_kmh": 0.0,
+    "distance_m": -1.0,
+    "direction": "stationary",
+    "approaching": false,
+    "length_m": 4.5,
+    "length_estimated": true,
+    "confidence": null,
+    "reliable": true,
+    "freshness": "fresh",
+    "occupancy": "inside",
+    "basis": "sample",
+    "issue": "",
+    "eta": null,
+    "backup": false
+  },
+  {
+    "observation_id": "radar-B1-50",
+    "vehicle_id": "B1",
+    "device_id": "radar-B",
+    "source": "radar",
+    "simulated": true,
+    "location_id": "demo-bend",
+    "approach": "B",
+    "timestamp": 5.0,
+    "speed_kmh": 36.0,
+    "distance_m": -5.0,
+    "direction": "toward",
+    "approaching": true,
+    "length_m": 4.5,
+    "length_estimated": true,
+    "confidence": null,
+    "reliable": true,
+    "freshness": "fresh",
+    "occupancy": "inside",
+    "basis": "sample",
+    "issue": "",
+    "eta": 0.0,
+    "backup": false
+  }
+]
+
+Model Confidence  Unavailable
+
+Supporting Evidence  [
+  "Synthetic impact at 4.5 s",
+  "HIGH",
+  "zone occupancy"
+]
+
+Related Risk  HIGH
+
+Obstruction  Unavailable
+
+Warning  MONITORING
+
+Recommended  [
+  "medical",
+  "police"
+]
+
+Notification  {
+  "simulated": true,
+  "delivery": "LOCAL ONLY",
+  "dispatch_id": "c720ad753e014d33a419e9d4613f30ee",
+  "timestamp": "2026-12-19T09:49:54.976151+00:00",
+  "location": {
+    "location_id": "demo-bend",
+    "road_name": "Synthetic blind corner",
+    "latitude": null,
+    "longitude": null,
+    "approaches": {},
+    "devices": [],
+    "conflict_zone": "demo-bend",
+    "demonstration": true,
+    "navigation": null
+  },
+  "incident_id": "c720ad753e014d33a419e9d4613f30ee",
+  "categories": [
+    "fire-rescue",
+    "medical",
+    "police"
+  ],
+  "warning": "SYSTEM_CAUTION",
+  "category": "HIGH_CONFIDENCE_CANDIDATE"
+}
+
+Timeline  [
+  {
+    "at": "2026-12-19T09:49:52.385810+00:00",
+    "state": "DETECTED",
+    "operator": "system",
+    "note": ""
+  },
+  {
+    "at": "2026-12-19T09:49:52.385810+00:00",
+    "state": "PENDING_VERIFICATION",
+    "operator": "system",
+    "note": ""
+  },
+  {
+    "at": "2026-12-19T09:49:54.959633+00:00",
+    "state": "VERIFIED",
+    "operator": "synthetic-test",
+    "note": ""
+  },
+  {
+    "at": "2026-12-19T09:49:54.959633+00:00",
+    "state": "SOS_READY",
+    "operator": "system",
+    "note": ""
+  },
+  {
+    "at": "2026-12-19T09:49:54.977150+00:00",
+    "state": "SIMULATED_DISPATCH",
+    "operator": "synthetic-test",
+    "note": ""
+  },
+  {
+    "at": "2026-12-19T09:49:54.989585+00:00",
+    "state": "ACKNOWLEDGED",
+    "operator": "synthetic-test",
+    "note": ""
+  },
+  {
+    "at": "2026-12-19T09:49:55.005900+00:00",
+    "state": "RESPONDING",
+    "operator": "synthetic-test",
+    "note": ""
+  },
+  {
+    "at": "2026-12-19T09:49:55.027063+00:00",
+    "state": "RESOLVED",
+    "operator": "synthetic-test",
+    "note": ""
+  }
+]
+
+Detections  [
+  {
+    "seconds": 4.5,
+    "boxes": [
+      {
+        "box": [
+          245,
+          111,
+          150,
+          125
+        ],
+        "score": 0.9
+      }
+    ],
+    "state": "SUSPECTED_ACCIDENT",
+    "simulated": true
+  },
+  {
+    "seconds": 4.6,
+    "boxes": [
+      {
+        "box": [
+          245,
+          111,
+          150,
+          125
+        ],
+        "score": 0.9
+      }
+    ],
+    "state": "SUSPECTED_ACCIDENT",
+    "simulated": true
+  },
+  {
+    "seconds": 4.7,
+    "boxes": [
+      {
+        "box": [
+          245,
+          111,
+          150,
+          125
+        ],
+        "score": 0.9
+      }
+    ],
+    "state": "SUSPECTED_ACCIDENT",
+    "simulated": true
+  },
+  {
+    "seconds": 4.8,
+    "boxes": [
+      {
+        "box": [
+          245,
+          111,
+          150,
+          125
+        ],
+        "score": 0.9
+      }
+    ],
+    "state": "SUSPECTED_ACCIDENT",
+    "simulated": true
+  },
+  {
+    "seconds": 4.9,
+    "boxes": [
+      {
+        "box": [
+          245,
+          111,
+          150,
+          125
+        ],
+        "score": 0.9
+      }
+    ],
+    "state": "SUSPECTED_ACCIDENT",
+    "simulated": true
+  },
+  {
+    "seconds": 5.0,
+    "boxes": [
+      {
+        "box": [
+          245,
+          111,
+          150,
+          125
+        ],
+        "score": 0.9
+      }
+    ],
+    "state": "HIGH_CONFIDENCE_CANDIDATE",
+    "simulated": true
+  }
+]
+
+Metadata  {
+  "model": null,
+  "input": "scripted scores",
+  "settings": {
+    "source": "synthetic",
+    "threshold": 0.5,
+    "duration": 0.5,
+    "hits": 3,
+    "stride": 1,
+    "pre": 3,
+    "post": 3
+  }
+}
+
+Evidence  [
+  "annotated.jpg",
+  "surrounding.mp4"
+]
+
+Updated  2026-12-19T09:49:55.027063+00:00
+
+Status  RESOLVED

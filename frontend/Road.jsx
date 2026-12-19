@@ -17,6 +17,20 @@ function Tree({x,y,r}){
 export default function Road({scene,frame}){
  const dead=scene.road==='dead_end', path=dead?'M-20 210H610':'M-50 489.29L329.289 109.289 A100 100 0 0 1 470.711 109.289 L850 489.29'
  const trees=dead?[[54,40],[110,65],[324,60],[410,320],[670,90],[730,152],[679,255],[719,312],[142,362]]:[[26,124],[79,107],[122,67],[54,53],[174,21],[694,35],[757,72],[780,131],[400,182],[356,211],[437,217],[312,254],[394,246],[481,253],[345,289],[444,300],[390,327],[493,347],[289,342],[551,379],[231,389],[352,395],[446,390]]
+ // Fixed landmarks share the same longitudinal projection as the cars.
+ const offset=dead?0:4
+ const far=Math.max(frame.camera+50,...scene.tracks.map(t=>t.distance))+offset+2.25
+ function project(d){
+   const end=frame.camera+offset
+   if(d<=20)return d*8
+   if(d<=end)return 160+(d-20)*135/(end-20)
+   return 295+(d-end)*150/(far-end)
+ }
+ function roadside(side,d){
+   const [x,y,angle]=point((side==='A'?-1:1)*project(d+offset),dead)
+   const rad=angle*Math.PI/180
+   return 'translate('+(x+90*Math.sin(rad))+' '+(y-90*Math.cos(rad))+')'
+ }
  return <svg viewBox="0 0 800 420" className="w-full" role="img" aria-label="Synthetic road and approach signals">
  <defs>
  <pattern id="grass" width="48" height="36" patternUnits="userSpaceOnUse"><path d="M5 6l2 4 3-5M33 24l3 4 1-3" stroke="#709169" opacity=".23" fill="none"/></pattern>
@@ -33,21 +47,20 @@ export default function Road({scene,frame}){
  {scene.night&&<rect width="800" height="420" fill="#07162c" opacity=".73"/>}
  {!dead&&<g><rect x="333" y="7" width="134" height="26" rx="13" fill="#222c37"/><text x="400" y="25" fontSize="14" textAnchor="middle" fill="white">Conflict zone</text></g>}
  {Object.entries(frame.lights).map(([side,l])=>{
- const x=dead?305:side==='A'?150:650,y=dead?112:174
- return <g key={side} transform={`translate(${x} ${y})`}>
- <rect x="-49" y="-40" width="98" height="28" rx="7" fill="white"/><Cctv x="-42" y="-35" size={18}/><text x="-20" y="-21" fontSize="13" fontWeight="600">Cam {side}</text>
+ return <g key={side}>
+ <g transform={roadside(side,frame.camera)}>
+ <rect x="-49" y="-18" width="98" height="36" rx="8" fill="white" stroke="#a3b1aa"/>
+ <Cctv x="-42" y="-11" size={22}/><text x="-14" y="5" fontSize="15" fontWeight="600">Cam {side}</text>
+ </g>
+ <g transform={roadside(side,frame.signal)}><g transform="translate(0 -15)">
  <rect x="-17" y="-7" width="34" height="44" rx="10" fill="#222938" stroke="white" strokeWidth="2"/>
  <circle cy="15" r="11" fill={l.light==='OFF'?'#505968':'#ffb21b'} className={l.light==='FLASHING_AMBER'?'flash':''}/>
- {l.light!=='OFF'&&<circle cy="15" r="28" fill="#ffae2633"/>}</g>})}
+ {l.light!=='OFF'&&<circle cy="15" r="28" fill="#ffae2633"/>}</g></g></g>})}
  {frame.cars.map((c,i)=>{
  const dir=c.side==='A'?1:-1
- // Compress only the distant straight sections. Retain eight SVG units per metre
- // through the bend, including the entire vehicle length at entry and exit.
  const scale=8
- const station=-dir*(c.position+2.25+(dead?0:4))
- const far=Math.max(...scene.tracks.map(v=>v.distance),0)+6.25
- const distance=Math.abs(station)
- const screen=distance<=24?distance*scale:192+(distance-24)*Math.min(scale,248/Math.max(1,far-24))
+ const station=-dir*(c.position+2.25+offset)
+ const screen=project(Math.abs(station))
  const [x,y,a]=point(Math.sign(station)*screen,dead)
  return <g key={i} transform={`translate(${x} ${y}) rotate(${a+(dir<0?180:0)}) translate(0 21)`}>
  {scene.night&&<path d="M14 -10L124 -37V37L14 10Z" fill="url(#beam)"/>}

@@ -1,0 +1,139 @@
+{
+  "model": {
+    "available": true,
+    "sha256": "5289e1b5970c1f33f58655e3bc5f7ed93437de20ca7eb5712d86051d4ee1c5e9",
+    "device": "cuda",
+    "sample": true,
+    "message": "RT-DETRv2 R50 | CUDA | Recorded video only"
+  },
+  "runs": [
+    {
+      "video": "crash",
+      "method": "detector",
+      "frames": 90,
+      "positive_samples": 4,
+      "peak_score": 0.7712352871894836,
+      "candidates": 1,
+      "times": [
+        5.4
+      ],
+      "processing_s": 8.991,
+      "compute_s": 6.665,
+      "compute_fps": 13.5,
+      "incident_ids": [
+        "6cd00ef2dc814b749da502be57df5a71"
+      ]
+    },
+    {
+      "video": "normal",
+      "method": "detector",
+      "frames": 150,
+      "positive_samples": 22,
+      "peak_score": 0.8738561272621155,
+      "candidates": 2,
+      "times": [
+        1.0,
+        9.4
+      ],
+      "processing_s": 30.328,
+      "compute_s": 17.159,
+      "compute_fps": 8.74,
+      "incident_ids": [
+        "a3d175e44f074fcfbadcb072a90a6705",
+        "83077f6d7f4c4cc3abe615553636071b"
+      ]
+    },
+    {
+      "video": "stopped",
+      "method": "detector",
+      "frames": 140,
+      "positive_samples": 0,
+      "peak_score": 0.21616537868976593,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 9.643,
+      "compute_s": 9.232,
+      "compute_fps": 15.16,
+      "incident_ids": []
+    },
+    {
+      "video": "highway",
+      "method": "detector",
+      "frames": 300,
+      "positive_samples": 43,
+      "peak_score": 0.9163943529129028,
+      "candidates": 4,
+      "times": [
+        7.8,
+        17.6,
+        27.1,
+        29.1
+      ],
+      "processing_s": 25.827,
+      "compute_s": 21.431,
+      "compute_fps": 14.0,
+      "incident_ids": [
+        "0a3dc41ff28e402bb56833d741831bb5",
+        "ec387b1bb32448eea77051fc28819587",
+        "61f352e39f6a455db3a50d48966da5af",
+        "537feb4db72d44279bb24a393ec32a99"
+      ]
+    },
+    {
+      "video": "crash",
+      "method": "motion",
+      "frames": 90,
+      "positive_samples": 0,
+      "peak_score": null,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 10.95,
+      "compute_s": 9.345,
+      "compute_fps": 9.63,
+      "incident_ids": []
+    },
+    {
+      "video": "normal",
+      "method": "motion",
+      "frames": 150,
+      "positive_samples": 0,
+      "peak_score": null,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 4.42,
+      "compute_s": 0.02,
+      "compute_fps": 7432.4,
+      "incident_ids": []
+    },
+    {
+      "video": "stopped",
+      "method": "motion",
+      "frames": 140,
+      "positive_samples": 9,
+      "peak_score": null,
+      "candidates": 1,
+      "times": [
+        4.5
+      ],
+      "processing_s": 6.157,
+      "compute_s": 5.605,
+      "compute_fps": 24.98,
+      "incident_ids": [
+        "14075bf0d6f149d399d2b2aac829ad6d"
+      ]
+    },
+    {
+      "video": "highway",
+      "method": "motion",
+      "frames": 300,
+      "positive_samples": 0,
+      "peak_score": null,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 18.522,
+      "compute_s": 17.456,
+      "compute_fps": 17.19,
+      "incident_ids": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+mode,scenario,incident_id,location_id,timestamp,source,reason,vehicle_id,approach,supporting_observations,verification,action,resolved_at
+ir,missing-exit,ir-missing-exit-1,demo-bend,5.8,ir,Movement unresolved after high risk · Exit unverified,A1,A,['ir-A1-0.500000'],suspected · unverified,Maintain caution and request local visual verification,
+ir,missing-exit,ir-missing-exit-2,demo-bend,5.8,ir,Movement unresolved after high risk · Exit unverified,B1,B,['ir-B1-0.500000'],suspected · unverified,Maintain caution and request local visual verification,
+ir,missed,ir-missed-1,demo-bend,5.1,ir,Missing trigger,A-unmatched,A,['pending-A-0'],suspected · unverified,Maintain caution and request local visual verification,
+ir,missed,ir-missed-2,demo-bend,5.1,ir,Missing trigger,B-unmatched,B,['pending-B-0'],suspected · unverified,Maintain caution and request local visual verification,
+ir,ambiguous,ir-ambiguous-1,demo-bend,0.1,ir,Ambiguous matching,A-unmatched,A,['pending-A-0.1'],suspected · unverified,Maintain caution and request local visual verification,
+ir,ambiguous,ir-ambiguous-2,demo-bend,0.1,ir,Ambiguous matching,B-unmatched,B,['pending-B-0.1'],suspected · unverified,Maintain caution and request local visual verification,
+ir,duplicate,ir-duplicate-1,demo-bend,0.1,ir,Duplicate trigger,A-unmatched,A,['pending-A-0.001'],suspected · unverified,Maintain caution and request local visual verification,
+ir,duplicate,ir-duplicate-2,demo-bend,0.1,ir,Duplicate trigger,B-unmatched,B,['pending-B-0.001'],suspected · unverified,Maintain caution and request local visual verification,
+ir,change-speed,ir-change-speed-1,demo-bend,5.8,ir,Movement unresolved after high risk · Exit unverified,A1,A,['ir-A1-0.500000'],suspected · unverified,Maintain caution and request local visual verification,7.8
+radar,stopped,radar-stopped-1,demo-bend,4.6,radar,Stationary vehicle · check for congestion or obstruction,A1,A,['radar-A1-46'],suspected · unverified,Maintain caution and request local visual verification,
+radar,signal-loss,radar-signal-loss-1,demo-bend,2.0,radar,Movement unresolved after high risk · Signal lost,A1,A,['radar-A1-19'],suspected · unverified,Maintain caution and request local visual verification,5.8
+camera+backup,offline,camera+backup-offline-1,demo-bend,0.0,camera,Disconnected,A1,A,['camera-A1-0'],suspected · unverified,Maintain caution and request local visual verification,
+camera+backup,offline,camera+backup-offline-2,demo-bend,0.0,camera,Disconnected,B1,B,['camera-B1-0'],suspected · unverified,Maintain caution and request local visual verification,

@@ -1,0 +1,797 @@
+[
+  {
+    "rows": [
+      {
+        "id": "472698377-6",
+        "priority": 1,
+        "score": 42.88,
+        "point": [
+          79.9301427,
+          23.1719653
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 43.362,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "1066363656-1",
+        "priority": 2,
+        "score": 41.29,
+        "point": [
+          79.9416708,
+          23.1714678
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 42.058,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "921898936-8",
+        "priority": 3,
+        "score": 40.03,
+        "point": [
+          79.9302989,
+          23.1807371
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 41.025,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "921902808-7",
+        "priority": 4,
+        "score": 38.82,
+        "point": [
+          79.932106,
+          23.1797893
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 40.032,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "921916631-4",
+        "priority": 5,
+        "score": 37.86,
+        "point": [
+          79.9379393,
+          23.1638695
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 22.016,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "1100595416-2",
+        "priority": 6,
+        "score": 36.43,
+        "point": [
+          79.9334944,
+          23.1801356
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 21.358,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "845701967-8",
+        "priority": 7,
+        "score": 36.0,
+        "point": [
+          79.9364099,
+          23.1694226
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 21.16,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "1100595416-1",
+        "priority": 8,
+        "score": 35.92,
+        "point": [
+          79.9331955,
+          23.1795389
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 21.123,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "921916631-6",
+        "priority": 9,
+        "score": 35.69,
+        "point": [
+          79.9380288,
+          23.1641499
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 21.017,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "1118064941-5",
+        "priority": 10,
+        "score": 34.99,
+        "point": [
+          79.9308726,
+          23.170666
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 20.695,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "921900321-6",
+        "priority": 11,
+        "score": 34.81,
+        "point": [
+          79.930497,
+          23.1773016
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 20.613,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "925258299-6",
+        "priority": 12,
+        "score": 34.74,
+        "point": [
+          79.922871,
+          23.1713867
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 20.58,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      }
+    ],
+    "spent": 586000,
+    "remaining": 14000,
+    "utility": 335.039,
+    "install": 420000,
+    "maintenance": 126000,
+    "protection": 40000,
+    "deferred": 0,
+    "settings": {
+      "region": "10b1ecc104fe71d8",
+      "budget": 600000,
+      "years": 3,
+      "count": 12,
+      "costs": [
+        {
+          "install": 15000,
+          "annual": 1500,
+          "protection": 1000
+        },
+        {
+          "install": 75000,
+          "annual": 7500,
+          "protection": 8000
+        },
+        {
+          "install": 200000,
+          "annual": 25000,
+          "protection": 20000
+        }
+      ],
+      "conditions": {
+        "power": true,
+        "network": true,
+        "infrastructure": true,
+        "harsh": false,
+        "tamper": false,
+        "evidence": false,
+        "maintenance": true
+      },
+      "overrides": {},
+      "ids": []
+    },
+    "objective": "Maximize illustrative site utility within budget. Costs in INR are editable assumptions.",
+    "id": "58a344627d8b467886cc6363345d63e1",
+    "created": 1797676192.4634569,
+    "credit": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0 \u00b7 https://www.openstreetmap.org/copyright"
+  },
+  {
+    "rows": [
+      {
+        "id": "472698377-6",
+        "priority": 1,
+        "score": 42.88,
+        "point": [
+          79.9301427,
+          23.1719653
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 43.362,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "1066363656-1",
+        "priority": 2,
+        "score": 41.29,
+        "point": [
+          79.9416708,
+          23.1714678
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 42.058,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "921898936-8",
+        "priority": 3,
+        "score": 40.03,
+        "point": [
+          79.9302989,
+          23.1807371
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 41.025,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "921902808-7",
+        "priority": 4,
+        "score": 38.82,
+        "point": [
+          79.932106,
+          23.1797893
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 3,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 40.032,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "921916631-4",
+        "priority": 5,
+        "score": 37.86,
+        "point": [
+          79.9379393,
+          23.1638695
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 39.245,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "1100595416-2",
+        "priority": 6,
+        "score": 36.43,
+        "point": [
+          79.9334944,
+          23.1801356
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 38.073,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "845701967-8",
+        "priority": 7,
+        "score": 36.0,
+        "point": [
+          79.9364099,
+          23.1694226
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 37.72,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "1100595416-1",
+        "priority": 8,
+        "score": 35.92,
+        "point": [
+          79.9331955,
+          23.1795389
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 2,
+        "configuration": "Outdoor radar and warning lights",
+        "utility": 37.654,
+        "install": 75000,
+        "maintenance": 22500,
+        "protection": 8000,
+        "total": 105500
+      },
+      {
+        "id": "921916631-6",
+        "priority": 9,
+        "score": 35.69,
+        "point": [
+          79.9380288,
+          23.1641499
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 21.017,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "1118064941-5",
+        "priority": 10,
+        "score": 34.99,
+        "point": [
+          79.9308726,
+          23.170666
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 20.695,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "921900321-6",
+        "priority": 11,
+        "score": 34.81,
+        "point": [
+          79.930497,
+          23.1773016
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 20.613,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      },
+      {
+        "id": "925258299-6",
+        "priority": 12,
+        "score": 34.74,
+        "point": [
+          79.922871,
+          23.1713867
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 2,
+        "tier": 1,
+        "configuration": "Passive signs, reflectors and GPS",
+        "utility": 20.58,
+        "install": 15000,
+        "maintenance": 4500,
+        "protection": 1000,
+        "total": 20500
+      }
+    ],
+    "spent": 926000,
+    "remaining": 74000,
+    "utility": 402.074,
+    "install": 660000,
+    "maintenance": 198000,
+    "protection": 68000,
+    "deferred": 0,
+    "settings": {
+      "region": "10b1ecc104fe71d8",
+      "budget": 1000000,
+      "years": 3,
+      "count": 12,
+      "costs": [
+        {
+          "install": 15000,
+          "annual": 1500,
+          "protection": 1000
+        },
+        {
+          "install": 75000,
+          "annual": 7500,
+          "protection": 8000
+        },
+        {
+          "install": 200000,
+          "annual": 25000,
+          "protection": 20000
+        }
+      ],
+      "conditions": {
+        "power": true,
+        "network": true,
+        "infrastructure": true,
+        "harsh": false,
+        "tamper": false,
+        "evidence": false,
+        "maintenance": true
+      },
+      "overrides": {},
+      "ids": []
+    },
+    "objective": "Maximize illustrative site utility within budget. Costs in INR are editable assumptions.",
+    "id": "447e4a37e8d0493796578fcee20469cc",
+    "created": 1797676192.4814563,
+    "credit": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0 \u00b7 https://www.openstreetmap.org/copyright"
+  },
+  {
+    "rows": [
+      {
+        "id": "472698377-6",
+        "priority": 1,
+        "score": 42.88,
+        "point": [
+          79.9301427,
+          23.1719653
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "1066363656-1",
+        "priority": 2,
+        "score": 41.29,
+        "point": [
+          79.9416708,
+          23.1714678
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "921898936-8",
+        "priority": 3,
+        "score": 40.03,
+        "point": [
+          79.9302989,
+          23.1807371
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "921902808-7",
+        "priority": 4,
+        "score": 38.82,
+        "point": [
+          79.932106,
+          23.1797893
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "921916631-4",
+        "priority": 5,
+        "score": 37.86,
+        "point": [
+          79.9379393,
+          23.1638695
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "1100595416-2",
+        "priority": 6,
+        "score": 36.43,
+        "point": [
+          79.9334944,
+          23.1801356
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "845701967-8",
+        "priority": 7,
+        "score": 36.0,
+        "point": [
+          79.9364099,
+          23.1694226
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "1100595416-1",
+        "priority": 8,
+        "score": 35.92,
+        "point": [
+          79.9331955,
+          23.1795389
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "921916631-6",
+        "priority": 9,
+        "score": 35.69,
+        "point": [
+          79.9380288,
+          23.1641499
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "1118064941-5",
+        "priority": 10,
+        "score": 34.99,
+        "point": [
+          79.9308726,
+          23.170666
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "921900321-6",
+        "priority": 11,
+        "score": 34.81,
+        "point": [
+          79.930497,
+          23.1773016
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      },
+      {
+        "id": "925258299-6",
+        "priority": 12,
+        "score": 34.74,
+        "point": [
+          79.922871,
+          23.1713867
+        ],
+        "reason": "Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",
+        "preferred": 0,
+        "tier": 0,
+        "configuration": "Defer",
+        "utility": 0,
+        "install": 0,
+        "maintenance": 0,
+        "protection": 0,
+        "total": 0
+      }
+    ],
+    "spent": 0,
+    "remaining": 0,
+    "utility": 0,
+    "install": 0,
+    "maintenance": 0,
+    "protection": 0,
+    "deferred": 12,
+    "settings": {
+      "region": "10b1ecc104fe71d8",
+      "budget": 0,
+      "years": 3,
+      "count": 12,
+      "costs": [
+        {
+          "install": 15000,
+          "annual": 1500,
+          "protection": 1000
+        },
+        {
+          "install": 75000,
+          "annual": 7500,
+          "protection": 8000
+        },
+        {
+          "install": 200000,
+          "annual": 25000,
+          "protection": 20000
+        }
+      ],
+      "conditions": {
+        "power": true,
+        "network": true,
+        "infrastructure": true,
+        "harsh": false,
+        "tamper": false,
+        "evidence": false,
+        "maintenance": true
+      },
+      "overrides": {},
+      "ids": []
+    },
+    "objective": "Maximize illustrative site utility within budget. Costs in INR are editable assumptions.",
+    "id": "3bca6b999f664d29b5b813a167bc0d0c",
+    "created": 1797676192.4954698,
+    "credit": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0 \u00b7 https://www.openstreetmap.org/copyright"
+  }
+]

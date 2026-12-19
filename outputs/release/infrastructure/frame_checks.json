@@ -1,0 +1,34 @@
+{
+  "camera01": {
+    "connected": true,
+    "obstructed": false,
+    "displaced": null,
+    "frozen": false,
+    "dark": false,
+    "blur": false
+  },
+  "camera02": {
+    "connected": true,
+    "obstructed": false,
+    "displaced": null,
+    "frozen": false,
+    "dark": false,
+    "blur": false
+  },
+  "egm": {
+    "connected": true,
+    "obstructed": false,
+    "displaced": null,
+    "frozen": false,
+    "dark": false,
+    "blur": false
+  },
+  "99cbb2c071504cf5900a28ea25471ab6": {
+    "connected": true,
+    "obstructed": false,
+    "displaced": null,
+    "frozen": false,
+    "dark": false,
+    "blur": false
+  }
+}

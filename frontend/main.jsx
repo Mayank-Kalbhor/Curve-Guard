@@ -1,23 +1,29 @@
 import React,{useState as state,useEffect as effect} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Shield,Activity,Video,ChartColumn,Info,Play,Pause,RotateCcw,Sun,Moon,TriangleAlert,Cctv,CarFront,ArrowRight} from 'lucide-react'
+import {MapPinned,Navigation,Server,Shield,Siren,Radio,Activity,Video,ChartColumn,Info,Play,Pause,RotateCcw,Sun,Moon,TriangleAlert,Cctv,CarFront,ArrowRight} from 'lucide-react'
+import {GeoRisk} from './Atlas'
+import Drive from './Drive'
+import Sentinel from './Sentinel'
+import Emergency from './Emergency'
+import Hybrid from './Hybrid'
+import Overview from './Overview'
 import Road from './Road'
 import './style.css'
 
 async function api(path,data){
- const r=await fetch('/api/'+path,data===undefined?{}:data instanceof FormData?{method:'POST',body:data}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const r=await fetch('/api/'+path,data===undefined?{}:data instanceof FormData?{method:'POST',body:data}:{method:'POST',headers:{'Content-Type':'application/json','x-curve-demo':'local-operator'},body:JSON.stringify(data)})
  const json=await r.json()
  if(!r.ok)throw Error(json.detail?.[0]?.msg||json.detail||'Request failed')
  return json
 }
 const clean=s=>s.replaceAll('_',' ')
-const tabs=['Live Demo','AI Video Analysis','Test Results','About System']
+const tabs=['Overview','Collision Prevention','AI Video Analysis','Hybrid Sensors','Emergency SOS','GeoRisk and Planner','Infrastructure Monitoring','Driver Assistance','Evaluation and Reports']
 function App(){
  const [page,set]=state(0)
  return <><header><div className="wrap flex items-center justify-between flex-wrap gap-3">
  <div className="flex items-center gap-3"><div className="logo"><Shield size={26} strokeWidth={2.5}/></div><div><strong className="text-xl tracking-tight">CurveGuard AI</strong><div className="text-xs text-slate-500">Predict. Warn. Protect.</div></div></div>
- <nav>{tabs.map((t,i)=>{const Icon=[Activity,Video,ChartColumn,Info][i];return <button key={t} aria-current={page===i} onClick={()=>set(i)}><Icon size={17}/>{t}</button>})}</nav></div></header>
- <main className="wrap">{[<Demo/>,<Analysis/>,<Results/>,<About/>].map((p,i)=><div hidden={page!==i} key={i}>{(i===0||page===i||i===1)&&p}</div>)}</main></>
+ <nav>{tabs.map((t,i)=>{const Icon=[Activity,Shield,Video,Radio,Siren,MapPinned,Server,Navigation,ChartColumn][i];return <button key={t} aria-current={page===i} onClick={()=>set(i)}><Icon size={17}/>{t}</button>})}</nav></div></header>
+ <main className="wrap">{[<Overview api={api} open={set}/>,<Demo/>,<Analysis/>,<Hybrid api={api}/>,<Emergency api={api}/>,<GeoRisk api={api}/>,<Sentinel api={api}/>,<Drive api={api}/>,<><Results/><About/></>].map((p,i)=><div hidden={page!==i} key={i}>{(page===i||i===2)&&p}</div>)}</main></>
 }
 function Demo(){
  const [list,save]=state([]),[id,choose]=state(0),[custom,edit]=state(null),[frames,load]=state([]),[i,seek]=state(0),[playing,play]=state(false),[rate,speed]=state(1),[error,fail]=state(''),[reduce,toggle]=state(matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -48,7 +54,7 @@ function Demo(){
  {scene.tracks.map((v,k)=><div key={k}>{v.side} {['speed','distance'].map((field,j)=><label key={field}><input type="number" min="0" max={j?300:160} value={v[field]} onChange={e=>edit({...scene,tracks:scene.tracks.map(t=>v===t?{...v,[field]:+e.target.value}:t)})}/>{j?'m':'km/h'} </label>)}</div>)}</section>}
  {error||(!f?'Loading scenario…':<div className="grid lg:grid-cols-[2.15fr_1fr] gap-5">
  <div className="panel self-start"><Road scene={scene} frame={f}/>
- <div className="row px-5 py-3 border-b border-slate-200 text-xs text-slate-600"><span className="flex items-center gap-2"><Cctv size={16}/> Roadside camera <span className="dot bg-amber-400 ml-3"/> Signal</span><label><input type="checkbox" checked={reduce} onChange={()=>toggle(!reduce)}/> Reduce flashing</label></div>
+ <div className="row px-5 py-3 border-b border-slate-200 text-xs text-slate-600"><span className="flex items-center gap-2"><Cctv size={16}/> Camera ? {f.camera} m <span className="dot bg-amber-400 ml-3"/> Signal ? {f.signal} m</span><label><input type="checkbox" checked={reduce} onChange={()=>toggle(!reduce)}/> Reduce flashing</label></div>
  <div className="p-5"><div className="flex items-center gap-4 mb-4 tabular-nums text-xs">{f.time.toFixed(1)}s<input className="flex-1 min-w-0" aria-label="Timeline" type="range" min="0" max={end} value={i} onChange={e=>{play(false);seek(+e.target.value)}}/>{frames[end].time.toFixed(1)}s</div>
  <div className="row"><div className="flex gap-2"><button className="primary" onClick={()=>{if(i===end)seek(0);play(!playing)}}>{playing?<Pause/>:<Play fill="currentColor"/>}{playing?'Pause':'Play'}</button><button onClick={()=>{play(false);seek(0)}}><RotateCcw/>Reset</button></div>
  <select aria-label="Playback speed" value={rate} onChange={e=>speed(+e.target.value)}>{[.25,.5,1,1.5,2].map(r=><option value={r} key={r}>{r}×</option>)}</select></div></div></div>
@@ -58,7 +64,7 @@ function Demo(){
  <div className="row text-sm capitalize">{clean(w.light).toLowerCase()}<b>Collision risk · {f.risk}</b></div></section>
  {f.cars.map((c,k)=><section key={k}><div className="row"><b className="flex gap-2 items-center"><CarFront color={k?'#c7502d':'#2267d1'} size={20}/> Vehicle {c.side}</b><small>{c.reliable?c.phase:'Unreliable'}</small></div>
  <div className="grid grid-cols-2 gap-y-3 my-4">{Object.entries({'Speed':[c.speed,'km/h'],'Distance':[c.reliable?Math.max(c.position,0):null,'m'],'Arrival':[c.eta,'s'],'Stopping distance':[c.stop,'m']}).map(([label,[value,unit]])=><div key={label}><p>{label}</p><strong className="text-lg">{value==null?'—':+value.toFixed(1)} <small>{unit}</small></strong></div>)}</div>
- <div className="row border-t border-slate-200 pt-3"><small>Camera {c.side} · {c.reliable?'Reliable':'Caution'}</small><small>{clean(f.lights[c.side].light).toLowerCase()}</small></div></section>)}
+ <div className="row border-t border-slate-200 pt-3"><small>Camera {c.side} · {!c.reliable?'Caution':c.position>f.camera?'Waiting':'Reliable'}</small><small>{clean(f.lights[c.side].light).toLowerCase()}</small></div></section>)}
  </aside></div>)}
  <p className="mt-5">Prototype assumptions · Constant speed, 1.5 s reaction time and 3 m/s² braking. Zone overlap represents a potential conflict.</p></div>
 }

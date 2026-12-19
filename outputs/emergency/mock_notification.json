@@ -1,0 +1,25 @@
+{
+  "simulated": true,
+  "delivery": "LOCAL ONLY",
+  "dispatch_id": "c720ad753e014d33a419e9d4613f30ee",
+  "timestamp": "2026-12-19T09:49:54.976151+00:00",
+  "location": {
+    "location_id": "demo-bend",
+    "road_name": "Synthetic blind corner",
+    "latitude": null,
+    "longitude": null,
+    "approaches": {},
+    "devices": [],
+    "conflict_zone": "demo-bend",
+    "demonstration": true,
+    "navigation": null
+  },
+  "incident_id": "c720ad753e014d33a419e9d4613f30ee",
+  "categories": [
+    "fire-rescue",
+    "medical",
+    "police"
+  ],
+  "warning": "SYSTEM_CAUTION",
+  "category": "HIGH_CONFIDENCE_CANDIDATE"
+}

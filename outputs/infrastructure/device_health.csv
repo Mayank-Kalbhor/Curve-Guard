@@ -1,0 +1,11 @@
+scenario,fallback,risk,delivery,camera,radar,controller,ir,edge
+camera disconnected,radar backup,HIGH,simulated acknowledgment,OFFLINE,ONLINE,ONLINE,ONLINE,ONLINE
+lens obstructed,radar backup,HIGH,simulated acknowledgment,OBSTRUCTED,ONLINE,ONLINE,ONLINE,ONLINE
+camera displaced,radar backup,HIGH,simulated acknowledgment,MAINTENANCE_REQUIRED,ONLINE,ONLINE,ONLINE,ONLINE
+radar backup,radar backup,HIGH,simulated acknowledgment,OFFLINE,ONLINE,ONLINE,ONLINE,ONLINE
+complete failure,monitoring unavailable,UNKNOWN,unverified · maintain caution,OFFLINE,OFFLINE,OFFLINE,OFFLINE,OFFLINE
+device recovery,camera primary,HIGH,simulated acknowledgment,ONLINE,ONLINE,ONLINE,ONLINE,ONLINE
+stale measurement,monitoring unavailable,UNKNOWN,simulated acknowledgment,DEGRADED,DEGRADED,ONLINE,DEGRADED,ONLINE
+controller unacknowledged,camera primary,HIGH,unverified · maintain caution,ONLINE,ONLINE,DEGRADED,ONLINE,ONLINE
+radar disconnected,camera only,HIGH,simulated acknowledgment,ONLINE,OFFLINE,ONLINE,ONLINE,ONLINE
+tamper switch,radar backup,HIGH,simulated acknowledgment,SUSPECTED_TAMPER,ONLINE,ONLINE,ONLINE,ONLINE

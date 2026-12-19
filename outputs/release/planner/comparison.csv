@@ -1,0 +1,4 @@
+scenario,id,priority,score,point,reason,preferred,tier,configuration,utility,install,maintenance,protection,total
+No power,921898936-8,1,40.03,"[79.9302989, 23.1807371]",Signage requires no continuous detection. Active equipment requires confirmed power and servicing,1,1,"Passive signs, reflectors and GPS",23.014,15000,4500,1000,20500
+Power only,921898936-8,1,40.03,"[79.9302989, 23.1807371]",Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid excluded without confirmed connectivity or supporting infrastructure,2,2,Outdoor radar and warning lights,41.025,75000,22500,8000,105500
+Serviced site with evidence requirement,921898936-8,1,40.03,"[79.9302989, 23.1807371]","Signage requires no continuous detection. Dynamic radar feasible with power and maintenance. Hybrid value reflects evidence needs, exposure and environmental constraints",3,3,"AI camera, radar backup and SOS review",61.037,200000,75000,20000,295000

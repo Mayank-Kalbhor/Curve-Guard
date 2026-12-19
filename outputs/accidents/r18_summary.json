@@ -1,0 +1,119 @@
+{
+  "model": {
+    "available": true,
+    "sha256": "7425919c63c87dba6287c55597ebd0d019b2e3ef3038f37e810b5bb63576643d",
+    "device": "cuda",
+    "sample": true,
+    "message": "RT-DETR R18 | CUDA | Recorded video only"
+  },
+  "runs": [
+    {
+      "video": "crash",
+      "method": "detector",
+      "frames": 90,
+      "positive_samples": 0,
+      "peak_score": 0.09418133646249771,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 5.133,
+      "compute_s": 4.423,
+      "compute_fps": 20.35,
+      "incident_ids": []
+    },
+    {
+      "video": "normal",
+      "method": "detector",
+      "frames": 150,
+      "positive_samples": 0,
+      "peak_score": 0.08308322727680206,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 17.91,
+      "compute_s": 14.139,
+      "compute_fps": 10.61,
+      "incident_ids": []
+    },
+    {
+      "video": "stopped",
+      "method": "detector",
+      "frames": 140,
+      "positive_samples": 0,
+      "peak_score": 0.11839954555034637,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 7.454,
+      "compute_s": 6.845,
+      "compute_fps": 20.45,
+      "incident_ids": []
+    },
+    {
+      "video": "highway",
+      "method": "detector",
+      "frames": 300,
+      "positive_samples": 0,
+      "peak_score": 0.10206185281276703,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 14.873,
+      "compute_s": 13.828,
+      "compute_fps": 21.69,
+      "incident_ids": []
+    },
+    {
+      "video": "crash",
+      "method": "motion",
+      "frames": 90,
+      "positive_samples": 0,
+      "peak_score": null,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 9.528,
+      "compute_s": 8.403,
+      "compute_fps": 10.71,
+      "incident_ids": []
+    },
+    {
+      "video": "normal",
+      "method": "motion",
+      "frames": 150,
+      "positive_samples": 0,
+      "peak_score": null,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 6.131,
+      "compute_s": 0.021,
+      "compute_fps": 7269.13,
+      "incident_ids": []
+    },
+    {
+      "video": "stopped",
+      "method": "motion",
+      "frames": 140,
+      "positive_samples": 9,
+      "peak_score": null,
+      "candidates": 1,
+      "times": [
+        4.5
+      ],
+      "processing_s": 5.257,
+      "compute_s": 4.805,
+      "compute_fps": 29.14,
+      "incident_ids": [
+        "14075bf0d6f149d399d2b2aac829ad6d"
+      ]
+    },
+    {
+      "video": "highway",
+      "method": "motion",
+      "frames": 300,
+      "positive_samples": 0,
+      "peak_score": null,
+      "candidates": 0,
+      "times": [],
+      "processing_s": 9.426,
+      "compute_s": 8.68,
+      "compute_fps": 34.56,
+      "incident_ids": []
+    }
+  ]
+}

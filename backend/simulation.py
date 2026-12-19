@@ -33,17 +33,20 @@ def preset(name, expected, a, b=None, road="blind_corner", night=False, reliable
                  tracks=[Track(side=s,distance=d,speed=v,reliable=s=="A" or reliable)
                          for s,(d,v) in zip("AB",[a,b] if b else [a])])
 
+CAMERA_M = 100
+SIGNAL_M = 12
+
 scenarios = [
-    preset("Simultaneous arrival","Collision on both approaches",(40,36),(50,45)),
-    preset("Different arrival times","Monitor separated vehicles",(20,24),(62,24)),
-    preset("Near collision","Buffered conflict",(30,36),(48,36)),
-    preset("Night · Sharp turn","Sharp turn warning",(40,18),road="sharp_turn",night=True),
-    preset("Night · Dead end","Dead end warning",(36,12),road="dead_end",night=True),
-    preset("Day · Overspeed","Overspeed warning",(50,54),road="sharp_turn"),
-    preset("Night · Oncoming vehicles","Collision overrides hazards",(40,36),(50,45),night=True),
-    preset("Normal approach","Monitor",(40,24)),
-    preset("Camera failure","Caution on both sides",(40,36),(50,45),reliable=False),
-    preset("Distant vehicles","Monitor then collision at 8 s ETA",(150,36),(150,36))
+    preset("Simultaneous arrival","Collision on both approaches",(150,36),(187.5,45)),
+    preset("Different arrival times","Monitor separated vehicles",(150,24),(192,24)),
+    preset("Near collision","Buffered conflict",(150,36),(168,36)),
+    preset("Night · Sharp turn","Sharp turn warning",(150,18),road="sharp_turn",night=True),
+    preset("Night · Dead end","Dead end warning",(150,12),road="dead_end",night=True),
+    preset("Day · Overspeed","Overspeed warning",(150,54),road="sharp_turn"),
+    preset("Night · Oncoming vehicles","Collision overrides hazards",(150,36),(187.5,45),night=True),
+    preset("Normal approach","Monitor",(150,24)),
+    preset("Camera failure","Caution on both sides",(150,36),(187.5,45),reliable=False),
+    preset("Distant vehicles","Monitor then collision at 8 s ETA",(240,36),(240,36))
 ]
 priority = ["LOW","MONITOR","UNKNOWN","MEDIUM","HIGH"]
 modes = ["MONITORING","ROAD_HAZARD","SYSTEM_CAUTION","COLLISION_WARNING"]
@@ -58,8 +61,12 @@ def assess(scene: Scene, seconds=0):
         cars.append(Vehicle(t.side,i+1,d,0 if dead and d==0 else t.speed,
                             t.approaching,t.reliable and t.age<=1))
     sides = "A" if scene.single or dead else "AB"
+    # Outside the instrumented approach the vehicles are simulation ground truth only.
     levels = [assess_collision(a,b)["risk_level"] for a in cars for b in cars
-              if a.camera_id=="A" and b.camera_id=="B"]
+              if a.camera_id=="A" and b.camera_id=="B"
+              and max(a.distance_m,b.distance_m)<=CAMERA_M]
+    if any(v.distance_m>CAMERA_M for v in cars):
+        levels.append("MONITOR")
     if any(not v.reliable or (v.approaching and v.distance_m>0 and 0<v.speed_mps<0.5)
            for v in cars) or set(sides)!={v.camera_id for v in cars}:
         levels.append("UNKNOWN")
@@ -72,20 +79,20 @@ def assess(scene: Scene, seconds=0):
             if v.camera_id!=side:
                 continue
             d = v.distance_m
-            phase = "Approaching" if d>0 else "In zone" if d>=-CONFLICT_LENGTH_M-v.length_m else "Cleared"
+            phase = "Before camera" if d>CAMERA_M else "Approaching" if d>0 else "In zone" if d>=-CONFLICT_LENGTH_M-v.length_m else "Cleared"
             if d>0 and not v.approaching:
                 phase="Departing"
             if dead and d==0:
                 phase="Stopped"
             h = assess_road_hazard(v.speed_kmh,max(0,d),scene.road,
-                "LOW_LIGHT" if scene.night else "NORMAL_LIGHT",v.approaching and phase!="Cleared",v.reliable)
+                "LOW_LIGHT" if scene.night else "NORMAL_LIGHT",v.approaching and d<=CAMERA_M and phase!="Cleared",v.reliable)
             options.append(warning_controller(h,risk,v.reliable))
             window = arrival_window(v) if v.approaching else None
             states.append(dict(side=side,position=d,speed=v.speed_kmh if v.reliable else None,
                                reliable=v.reliable,phase=phase,stop=h["stopping_distance_m"],
                                eta=round(window[0],2) if window else None))
         lights[side]=max(options,key=lambda x:modes.index(x["mode"]))
-    return dict(time=seconds,cars=states,lights=lights,risk=risk,
+    return dict(camera=CAMERA_M,signal=SIGNAL_M,time=seconds,cars=states,lights=lights,risk=risk,
                 warning=max(lights.values(),key=lambda x:modes.index(x["mode"])))
 
 def simulate(scene:Scene):

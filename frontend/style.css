@@ -34,4 +34,32 @@ th{background:#f6f8fa;text-transform:capitalize}
 .flash{animation:blink 1s steps(2,end) infinite}
 @keyframes blink{50%{opacity:.25}}
 .reduce .flash{animation:none}
+nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-bottom:2px}
+nav button{white-space:nowrap;padding:9px 12px;font-size:13px}
+.atlas-map{height:clamp(340px,46vh,560px);background:#edf1f3;border-radius:10px;z-index:0}
+.atlas input:not([type=checkbox]):not([type=file]){border:1px solid #dce0e6;border-radius:7px;max-width:100%;width:100%;padding:7px;background:white;min-width:0}
+.atlas label{font-size:13px;color:#495767;max-width:100%}
+.atlas select,.atlas input{max-width:100%}
+.atlas summary{cursor:pointer;font-weight:600;padding:7px 0}
+.atlas a{color:#195b96}
+.atlas .leaflet-control-attribution{font-size:11px}
+.atlas p{overflow-wrap:anywhere}
 @media(max-width:800px){nav{display:grid;grid-template-columns:1fr 1fr;width:100%}button,select,.pill{padding:9px;font-size:13px}main{padding-top:16px}section{padding:15px}select{max-width:100%}nav button{justify-content:center}input[type=file]{max-width:100%}}
+@media(max-width:800px){nav{display:flex}nav button{flex-shrink:0}.atlas section{padding:12px}}
+@media(min-width:980px){header nav{display:grid;grid-template-columns:repeat(5,1fr)}nav button{justify-content:flex-start}}
+.control section{margin-top:18px}
+.control h2{font-size:19px}
+.control p{margin:8px 0 14px;color:#526175;line-height:1.55}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:10px}
+.metrics button{align-items:start;flex-direction:column;border:0;border-radius:4px;gap:2px}
+.metrics strong,.figure{display:block;font-size:28px;letter-spacing:-1px}
+.metrics small,.control small{font-size:13px;font-weight:400}
+.overviewGrid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.overviewGrid>div{min-width:0}
+.control hr{margin:20px 0;color:#dee2e7}
+.guide li{display:flex;align-items:center;gap:12px;margin:13px 0}
+.guide li b{background:#edf1f4;padding:4px 10px;border-radius:6px}
+.trace{padding:16px;background:#fff7df;border-left:4px solid #efa900;overflow-wrap:anywhere}
+.trace a{font-weight:600;text-decoration:underline}
+.control summary{cursor:pointer}
+@media(max-width:800px){.metrics{grid-template-columns:1fr 1fr}.overviewGrid{display:block}.metrics button{white-space:normal;text-align:left}.control h1{font-size:26px}}

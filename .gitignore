@@ -8,3 +8,7 @@ node_modules/
 frontend/dist/
 .runtime/
 *.log
+/outputs/incidents/evidence/
+/models/accident/
+/outputs/accidents/*.jpg
+/outputs/accidents/*.txt
