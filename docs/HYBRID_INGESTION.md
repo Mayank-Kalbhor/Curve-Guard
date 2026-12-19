@@ -8,7 +8,7 @@ Use PowerShell in C:\blind-corner-ai with the environment described in the root 
 
 ```powershell
 .\start_curveguard.ps1
-# Open http://127.0.0.1:5173 and choose Hybrid
+# Open http://127.0.0.1:5173 and choose Infrastructure Monitoring for failover exercises
 .\.venv\Scripts\python -m unittest tests.test_hybrid -v
 .\.venv\Scripts\python -m backend.hybrid_report
 node frontend/check.mjs
@@ -19,7 +19,7 @@ The report runs the whole Python suite, including the local RoundaboutHD clip te
 
 ## Data flow
 
-Camera.read, BeamPair.read and Radar.read in backend/sensors.py produce validated observations. The event scheduler in backend/hybrid_demo.py advances a synthetic clock in 100 ms steps. Controller.step in backend/hybrid.py groups redundant measurements by approach and vehicle, evaluates all opposing pairs with src/collision_risk_engine.py, evaluates hazards separately with src/road_hazard_engine.py and prioritizes the strongest warning on each side. The Hybrid tab plays backend frames. The existing road animation and recorded video processing stay separate.
+Camera.read, BeamPair.read and Radar.read in backend/sensors.py produce validated observations. The event scheduler in backend/hybrid_demo.py advances a synthetic clock in 100 ms steps. Controller.step in backend/hybrid.py groups redundant measurements by approach and vehicle, evaluates all opposing pairs with src/collision_risk_engine.py, evaluates hazards separately with src/road_hazard_engine.py and prioritizes the strongest warning on each side. Hybrid simulations remain available via the backend API. The existing road animation and recorded video processing stay separate.
 
 Only simulated observations at location_id demo-bend are eligible for assessment. Both approaches refer to the same synthetic 8 m zone. Camera01 and Camera02 from RoundaboutHD belong to different roundabouts. Their recordings and coordinates are never paired here. The hybrid controls model a short instrumented segment independently of Live Demo.
 

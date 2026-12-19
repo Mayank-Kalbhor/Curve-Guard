@@ -4,6 +4,7 @@ from fastapi import APIRouter,Depends,HTTPException,Request
 from fastapi.responses import FileResponse,PlainTextResponse
 from . import emergency as e, accidents as a
 from .sensors import ID
+from . import voice
 
 def local(request:Request):
     if not request.client or request.client.host not in ("127.0.0.1","::1","testclient"):
@@ -12,6 +13,40 @@ def local(request:Request):
         raise HTTPException(403,"Use the local demonstration controls")
 
 router=APIRouter(prefix="/api",dependencies=[Depends(local)])
+
+@router.post("/voice/connect")
+async def connect_voice(request:Request):
+    from starlette.concurrency import run_in_threadpool
+    try:
+        data=await request.json()
+    except ValueError:
+        raise HTTPException(422,"Invalid settings") from None
+    return await run_in_threadpool(voice.connect,data)
+
+@router.post("/voice/disconnect")
+def disconnect_voice():
+    return voice.configure(None)
+
+@router.post("/voice/check/{revision}")
+def check_voice(revision:ID):
+    voice.check(revision)
+    return {"verified":True}
+
+@router.post("/voice/settings")
+def voice_settings():
+    return voice.settings()
+
+@router.post("/voice/save")
+def voice_save(config:voice.Settings):
+    return voice.save(config)
+
+@router.post("/voice/clear")
+def voice_clear():
+    return voice.clear()
+
+@router.post("/voice/history")
+def voice_history():
+    return voice.history()
 
 @router.get("/accidents/model-status")
 def model_status():
@@ -26,6 +61,16 @@ def status(job_id:ID):
     if job_id not in a.jobs:
         raise HTTPException(404,"Unknown analysis")
     return a.jobs[job_id]
+
+@router.get("/accidents/jobs/{job_id}/playback")
+def playback(job_id:ID):
+    job=status(job_id)
+    if not job.get("auto_demo") or job["state"]!="complete":
+        raise HTTPException(409,"Annotated footage is not ready")
+    path=a.cctv.path(job)
+    if path.is_symlink() or not path.is_file():
+        raise HTTPException(404,"Recording unavailable")
+    return FileResponse(path,media_type="video/mp4")
 
 @router.post("/accidents/jobs/{job_id}/cancel")
 def cancel(job_id:ID):

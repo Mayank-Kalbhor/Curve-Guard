@@ -19,7 +19,12 @@ $url = "http://127.0.0.1:$web"
 $ready = $false
 try {
     $server = Start-Process $python -ArgumentList "-m uvicorn backend.main:app --host 127.0.0.1 --port $api" -WindowStyle Hidden -PassThru -RedirectStandardError "backend-$api.log" -RedirectStandardOutput "api-$api.log"
+    # Do not pass the optional voice provider token to Vite.
+    $savedToken = $env:TWILIO_AUTH_TOKEN
+    $env:TWILIO_AUTH_TOKEN = $null
+    try {
     $client = Start-Process $node -WorkingDirectory "$PSScriptRoot\frontend" -ArgumentList "node_modules/vite/bin/vite.js --host 127.0.0.1 --port $web --strictPort" -WindowStyle Hidden -PassThru -RedirectStandardError "frontend-$web.log" -RedirectStandardOutput "vite-$web.log"
+    } finally { $env:TWILIO_AUTH_TOKEN = $savedToken }
     for($i=0;$i -lt 60;$i++){
         if ($server.HasExited -or $client.HasExited) { break }
         Start-Sleep -Seconds 1

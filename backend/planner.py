@@ -4,7 +4,7 @@ from .simulation import Schema
 from .sensors import ID
 
 Money=Annotated[int,Field(ge=0,le=10**10)]
-TIERS=["Defer","Passive signs, reflectors and GPS","Outdoor radar and warning lights","AI camera, radar backup and SOS review"]
+TIERS=["Defer","Passive signs and reflectors","Outdoor radar and warning lights","AI camera, radar backup and SOS review"]
 class Cost(Schema):
     install: Money
     annual: Money

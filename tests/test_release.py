@@ -29,18 +29,32 @@ class Release(unittest.TestCase):
         self.assertTrue(app.openapi()["paths"])
 
     def test_demo(self):
-        r=self.api.post("/api/guided").json()
-        self.assertEqual(r["related_risk"],"HIGH")
-        self.assertEqual(r["id"],self.api.post("/api/guided").json()["id"])
-        self.assertEqual(self.api.get("/api/overview").json()["pending"],1)
-        path="/api/incidents/"+r["id"]+"/"
-        payload={"operator":"trainer","categories":["medical"]}
-        self.assertEqual(self.api.post(path+"sos",json=payload).status_code,409)
-        for action in ["verify","sos","acknowledge","respond","resolve"]:
-            result=self.api.post(path+action,json=payload)
-            self.assertEqual(result.status_code,200,result.text)
-        self.assertTrue(result.json()["notification"]["simulated"])
-        self.assertEqual(self.api.get("/api/overview").json()["warnings"],{})
+        from uuid import uuid4
+        path="/api/collision/impact/"+str(uuid4())
+        frames=self.api.get("/api/collision/impact").json()
+        self.assertEqual(e.records(),[])
+        self.assertEqual(frames[70]["warning"]["light"],"FLASHING_AMBER")
+        self.assertFalse(frames[153]["impact"])
+        self.assertTrue(frames[154]["impact"])
+        self.assertTrue(all(c["position"]==-4 and c["speed"]==0 for c in frames[-1]["cars"]))
+        r=self.api.post(path).json()
+        self.assertTrue(r["notification"]["simulated"])
+        self.assertEqual(r["event_time_seconds"],15.4)
+        self.assertEqual(self.api.post(path).json()["id"],r["id"])
+        self.assertEqual(len(e.records()),1)
+
+    def test_prevention(self):
+        frames=self.api.get("/api/collision/brake").json()
+        self.assertTrue(all(not f["impact"] for f in frames))
+        self.assertTrue(all(c["position"]>0 and c["speed"]==0 for c in frames[-1]["cars"]))
+        self.assertEqual(frames[-1]["warning"]["light"],"OFF")
+        self.assertEqual(e.records(),[])
+
+    def test_sensor_review(self):
+        from uuid import uuid4
+        r=self.api.post("/api/collision/sensor/"+str(uuid4())).json()
+        self.assertIsNone(r["notification"])
+        self.assertEqual(r["status"],"PENDING_VERIFICATION")
 
     def test_archive(self):
         region=g.analyze(g.Region())

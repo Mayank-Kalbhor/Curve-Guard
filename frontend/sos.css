@@ -1,0 +1,33 @@
+.sos-layout {
+ display:grid;
+ grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);
+ align-items:start;
+ gap:16px;
+ margin-top:18px;
+}
+.sos-layout section {min-width:0;overflow-wrap:anywhere}
+.sos-list {display:grid;gap:8px;max-height:420px;overflow:auto}
+.sos-list button {
+ display:grid;
+ justify-content:stretch;
+ justify-items:start;
+ text-align:left;
+ gap:5px;
+ padding:14px;
+}
+.sos-list button:is(:hover,[aria-pressed=true]) {background:#f0f7ff;color:#172536;border-color:#4680bf}
+.sos-list small {font-weight:400;color:#52647a}
+.sos-queue [aria-current=true] {background:#172536;color:white}
+.sos-state {font-size:13px;background:#e1ecfa;color:#244f80;padding:4px 10px;border-radius:20px}
+.sos-next {padding:18px;background:#f4f7fb;border-radius:12px;margin-bottom:18px}
+.sos-next label {cursor:pointer;text-transform:capitalize}
+.sos-focus details {border-top:1px solid #dde4ee;padding:14px 0}
+.sos-focus summary {cursor:pointer;font-weight:600}
+.sos-focus video {max-width:100%;max-height:400px}
+.sos select {max-width:100%}
+@media(max-width:760px){
+ .sos-layout {grid-template-columns:minmax(0,1fr)}
+ .sos-list {max-height:155px}
+ .sos-list button {padding:10px}
+ .sos-next {padding:12px}
+}

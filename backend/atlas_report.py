@@ -2,7 +2,7 @@
 import json,tempfile,unittest
 from pathlib import Path
 from collections import Counter
-from . import atlas_api as api,emergency as db,drive,sentinel,planner,georisk
+from . import atlas_api as api,emergency as db,sentinel,planner,georisk
 from .atlas_store import records
 
 def save(name,body):
@@ -44,26 +44,11 @@ def main():
                 finally:
                     cap.release()
         save("infrastructure/frame_checks.json",json.dumps(checks,indent=2))
-        route=drive.route(data)
-        trip=[]
-        prev=None
-        notified={}
-        for i,(lon,lat) in enumerate(route["points"]):
-            fix=drive.Fix(lat=lat,lon=lon,time=i,accuracy=1)
-            state=drive.nearby(drive.Trip(current=fix,previous=prev,notified=notified),[route["site"]])
-            near=next(iter(state["hazards"]),{})
-            if near.get("alert"):
-                notified[near["id"]]=i
-            trip.append(dict(simulated=True,time=i,lon=lon,lat=lat,heading=state["heading"],
-                             distance=near.get("distance"),alert=near.get("alert",False)))
-            prev=fix
-        save("drive/route.csv",api.csv_text(trip))
         summary=dict(executed=result.testsRun,passed=result.testsRun-len(result.failures+result.errors+result.skipped),
             failed=[str(case) for case,_ in result.errors+result.failures],skipped=len(result.skipped),
             source=data["credit"],snapshot=data["as_of"],ways=len(data["segments"]),candidates=len(hazards),
             types=Counter(t for h in hazards for t in h["types"]),score_range=[hazards[-1]["score"],hazards[0]["score"]],
-            completeness=Counter(h["completeness"] for h in hazards),device_scenarios=len(health),
-            gps_alerts=sum(x["alert"] for x in trip))
+            completeness=Counter(h["completeness"] for h in hazards),device_scenarios=len(health))
         nearby=[]
         for i,a in enumerate(hazards):
             for b in hazards[:i]:

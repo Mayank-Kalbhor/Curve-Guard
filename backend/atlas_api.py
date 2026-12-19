@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter,HTTPException
 from fastapi.responses import Response
 from pydantic import Field
-from . import georisk as geo,planner,sentinel,drive,roads,emergency
+from . import georisk as geo,planner,sentinel,roads,emergency
 from .atlas_store import records,put
 from .sensors import ID
 from .simulation import Schema
@@ -152,14 +152,6 @@ def status():
     ds=devices()
     return dict(devices=ds,scenarios=sentinel.SCENARIOS,last=records("exercise","latest"),
                 events=events()[:100],maintenance=records("maintenance"))
-
-@router.post("/drive/nearby-hazards")
-def nearby(req:drive.Trip):
-    return drive.nearby(req,sites())
-
-@router.get("/drive/route")
-def demo_route():
-    return drive.route(geo.analyze(geo.Region()))
 
 @router.get("/georisk/test-results")
 def results():

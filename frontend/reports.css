@@ -1,0 +1,20 @@
+.reports-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start}
+.reports .health-filters button{text-align:left}
+.reports .health-filters button[aria-pressed=true]{background:#192331;color:white;border-color:#192331}
+.reports .health-filters small{color:inherit;font-size:12px}
+.reports .health-filters strong{white-space:nowrap;font-size:21px}
+.report-case{border-top:1px solid #e2e7ec}
+.report-case summary{display:grid;align-items:center;grid-template-columns:auto 1fr auto auto;gap:12px;padding:12px 0}
+.report-case summary span:nth-child(3){border-radius:6px;padding:4px 8px;font-size:12px}
+.report-case[open] summary svg:last-child{transform:rotate(180deg)}
+.report-case dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-radius:9px;background:#f5f7fa;padding:14px;margin-bottom:12px;font-size:13px}
+.report-case dt{color:#526175}
+.report-case dd{font-weight:600;overflow-wrap:anywhere}
+.report-track{margin-top:6px;border-radius:5px;overflow:hidden;background:#eef1f5}
+.report-track div{height:9px;border-radius:5px}
+.reports th,.reports td{padding:8px;font-size:13px}
+.reports table{width:100%}
+.reports select{max-width:100%;font-size:13px;padding:8px}
+@media(max-width:1000px){.reports-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.reports .health-filters button{display:grid;grid-template-columns:auto 1fr;gap:5px}.reports .health-filters strong{grid-column:2;margin:0}.report-case summary{gap:6px}.reports .health-filters small{font-size:11px}}
+

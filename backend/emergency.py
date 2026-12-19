@@ -92,12 +92,12 @@ def save(db,r):
     db.execute("UPDATE ledger SET body=? WHERE id=?",(json.dumps(r),r["id"]))
 
 def create(fingerprint,source,device,category,seconds,*,simulated=True,location_id=None,
-           confidence=None,observations=None,risk=None,support=None,detections=None,metadata=None):
+           confidence=None,observations=None,risk=None,support=None,detections=None,metadata=None,auto_demo=False):
     loc=location(location_id)
     with transaction() as db:
         for row in db.execute("SELECT body FROM ledger WHERE fingerprint=? ORDER BY rowid DESC",(fingerprint,)):
             old=json.loads(row[0])
-            if old["status"] not in CLOSED or not simulated:
+            if old["status"] not in CLOSED or not simulated or fingerprint.startswith("road:"):
                 return old
         key=uuid.uuid4().hex
         stamp=now()
@@ -108,7 +108,14 @@ def create(fingerprint,source,device,category,seconds,*,simulated=True,location_
                recommended=["police","maintenance"] if source=="sensor" else ["medical","police"],
                notification=None,timeline=[],detections=detections or [],metadata=metadata,evidence=[])
         log(r,"DETECTED")
-        log(r,"PENDING_VERIFICATION")
+        if auto_demo:
+            if simulated or source!="camera" or category!="HIGH_CONFIDENCE_CANDIDATE":
+                raise ValueError("Automatic demo requires a recorded camera candidate")
+            r["verification"]="MODEL_TRIGGERED_UNVERIFIED"
+            r["notification"]=MockDispatch.send(r,["medical","police"])
+            log(r,"SIMULATED_DISPATCH","camera-model","Automatic local demonstration only. No human verification.")
+        else:
+            log(r,"PENDING_VERIFICATION")
         db.execute("INSERT INTO ledger VALUES(?,?,?)",(key,fingerprint,json.dumps(r)))
         return r
 

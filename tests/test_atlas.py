@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from fastapi import HTTPException
 import numpy as np
 from backend.main import app
-from backend import atlas_api as api,georisk as g,sentinel as s,planner as p,drive as d,emergency as e
+from backend import atlas_api as api,georisk as g,sentinel as s,planner as p,emergency as e
 from backend.atlas_store import records
 from backend.sensors import Observation,ZONE
 
@@ -23,7 +23,6 @@ class Atlas(unittest.TestCase):
         self.addCleanup(db.stop)
         self.client=TestClient(app)
         self.rows=fixture([(0,0),(50,0),(50,50)])
-        self.site={"point":[0.,0.],"id":"example","name":"Test"}
 
     def test_registered_fallback(self):
         for t,case,expected in [(1,"camera disconnected","radar"),(1.5,"device recovery","camera")]:
@@ -170,19 +169,3 @@ class Atlas(unittest.TestCase):
         s.exercise("lens obstructed")
         code="from backend import emergency as e;from backend.atlas_store import records;e.DB="+repr(str(e.DB))+";assert all(records(k) for k in ['region','device_event','maintenance','device','plan']);print('ok')"
         self.assertIn(b"ok",subprocess.check_output([sys.executable,"-c",code]))
-
-    def trip(self,a,b,**kw):
-        return d.nearby(d.Trip(previous=d.Fix(lat=0,lon=a,time=0,accuracy=2),
-            current=d.Fix(lat=0,lon=b,time=2,accuracy=2),**kw),[self.site])
-
-    def test_gps(self):
-        self.assertTrue(self.trip(.001,.0008)["hazards"][0]["alert"])
-
-    def test_away(self):
-        self.assertFalse(self.trip(.0008,.001)["hazards"][0]["alert"])
-
-    def test_denied(self):
-        self.assertFalse(self.trip(.001,.0008,simulated=False)["hazards"])
-
-    def test_cooldown(self):
-        self.assertFalse(self.trip(.001,.0008,notified={"example":1})["hazards"][0]["alert"])

@@ -16,7 +16,7 @@ Follow the [installation guide](../README.md) first. Use authorized RoundaboutHD
     node frontend/check-emergency.mjs
     node frontend/check-recorded.mjs
 
-Use Microsoft Edge. Set CURVE_URL to the printed frontend address if the launcher picked an alternate port. Browser checks create local demonstration records. Run the guided check against a fresh or resolved exercise. The automated Python report uses a separate temporary database. Results reflect this environment and available assets.
+Use Microsoft Edge. Set CURVE_URL to the printed frontend address if the launcher picked an alternate port. Browser checks create local demonstration records. The collision check creates and resolves a local mock incident. The automated Python report uses a separate temporary database. Results reflect this environment and available assets.
 
 ## Audit findings and fixes
 
@@ -28,11 +28,11 @@ Use Microsoft Edge. Set CURVE_URL to the printed frontend address if the launche
 - Routine heartbeats could clear an independently reported theft flag. Sentinel now requires an explicit update. Production would need authenticated devices, protected operator roles and independent verification.
 - Opening model status initialized RT-DETR on the GPU. Overview checks file presence, Emergency checks checkpoint integrity and analysis initializes the detector. A present file alone does not establish inference readiness. The [recorded evaluation](../outputs/accidents/evaluation.md) documents false positives and missed detection.
 - Added direct application dependencies, verified installed dependencies and audited registered HTTP method/path pairs. Existing media routes restrict evidence filenames and incident IDs. Keep this local prototype away from public networks.
-- The operator overview reads the ledger, device freshness, saved plans and release summary. Cautions count open incident warnings, separate from transient simulation frames. Guided evidence consists of synthetic telemetry and an operator timeline. The impact is scripted. The independent RoundaboutHD recordings never form a paired conflict.
+- The operator overview reads the ledger, device freshness, saved plans and release summary. Cautions count open incident warnings, separate from transient simulation frames. Road simulation evidence consists of synthetic telemetry and an operator timeline. The impact is scripted. The independent RoundaboutHD recordings never form a paired conflict.
 - All 116 automated checks passed, including the original 110. Edge verified desktop and mobile layouts, guided persistence, map, planner, fault recovery controls, GPS denial and simulation, collision and hybrid screens, synthetic SOS and recorded CCTV evidence playback. The production build passed.
 
 ## Demo sequence
 
-Start the guided exercise in Overview, review both arrivals and open the evidence details. Verify, simulate SOS, acknowledge, respond and resolve. Then switch to Collision Prevention to scrub the road diagram. Show Emergency SOS separately for recorded review. Finish with the offline GeoRisk map and Planner. Use device simulations and GPS playback instead of claiming hardware integration.
+Start Collision Prevention and play through impact. Open the resulting simulated SOS to acknowledge, respond and resolve. Compare the braking outcome. Show Emergency SOS separately for recorded review. Finish with the offline GeoRisk map and Planner. Use device simulations instead of claiming hardware integration.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Keep attribution with exported geometry.

@@ -116,7 +116,7 @@ export function GeoRisk({api}){
  async function register(name,survey){
    try{
     await api('georisk/register',{region:data.id,candidate:selected.id,name,survey,lat:selected.point[1],lon:selected.point[0]})
-    await load({mode:'cached',key:data.id});fail('Location saved for Drive.')
+    await load({mode:'cached',key:data.id});fail('Location saved.')
    }catch(e){fail(e.message)}
  }
  const rows=data?.hazards.filter(h=>!filter||h.types.includes(filter))||[]

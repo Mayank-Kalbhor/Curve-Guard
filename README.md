@@ -6,11 +6,17 @@ CurveGuard demonstrates a roadside warning concept for obstructed curves, turns 
 
 ## Hackathon release
 
-Open **Overview → Start guided demo**. Review the synthetic camera and radar readings, arrival times and simulated amber signals. Verify the scripted incident, generate a local SOS, acknowledge, respond and resolve. No messages leave the application. Reloading resumes an open exercise.
+Open **Collision Prevention** and play **Collision despite warning**. Both vehicles enter the same narrow bend. Impact generates a local mock SOS. Open the linked incident to acknowledge, respond and resolve. Compare **Collision prevented** and **Sensor-only collision**. The latter requires operator review. No calls leave this simulation.
 
-Explore **Hybrid Sensors** for failover and **Emergency SOS** for separate recorded-video review. In **GeoRisk and Planner**, choose the offline Jabalpur snapshot and compare illustrative costs. Try **Infrastructure Monitoring** and **Driver Assistance** for simulated faults and GPS playback.
+To see real model inference, open **AI Video Analysis → Accident Detection → Analyse CCTV**. After processing, choose **Show trigger frame** and **Open Emergency SOS**. The automatic notification is local only. See [CCTV setup and limitations](docs/ACCIDENT_DETECTION.md).
 
-[Release audit and reproduction](docs/RELEASE.md) · [Screening](docs/GEORISK.md) · [Planning](docs/DEPLOYMENT_PLANNER.md) · [Sentinel](docs/INFRASTRUCTURE_MONITORING.md) · [Drive](docs/GPS_HAZARD_WARNINGS.md) · [Accident model limitations](outputs/accidents/evaluation.md)
+Explore **Emergency SOS** for separate recorded-video review. In **GeoRisk and Planner**, choose the offline Jabalpur snapshot and compare illustrative costs. Try **Infrastructure Monitoring** for simulated faults.
+
+[Release audit and reproduction](docs/RELEASE.md) · [Screening](docs/GEORISK.md) · [Planning](docs/DEPLOYMENT_PLANNER.md) · [Sentinel](docs/INFRASTRUCTURE_MONITORING.md) · [Accident model limitations](outputs/accidents/evaluation.md)
+
+## Optional test phone calls
+
+[Configure consenting test phones and voice messages](docs/VOICE_TESTS.md). Calls are off by default. With Twilio configured, explicit opt-in for one recorded CCTV analysis can place two real test calls. Public emergency services are never intended recipients.
 
 ## Start on Windows
 
@@ -39,7 +45,7 @@ The repository includes saved outputs and YOLO weights. Accident checkpoints and
 
 ## Presentation guide
 
-1. **Collision Prevention** starts paused. Select a scenario and play or scrub the timeline. Try reduced flashing, playback speed and custom parameters. Positions use signed front-bumper distances. The 8 m zone stays occupied until the 4.5 m vehicle clears it. The schematic compresses long straights. Cameras start tracking 100 m before the entrance. Signals stand 12 m before it and are assumed visible upstream. These are demonstration settings, not surveyed sight distances. The display uses simulated ground truth even during camera failure, with measurements marked unavailable.
+1. **Collision Prevention** starts paused. Choose Camera or Sensors, then select a scenario and play or scrub the timeline. Switching detection sources keeps the scenario and resets playback. Sensors use paired IR crossings at 100 m and 90 m to measure entry speed and check direction, with simulated speed radar tracking subsequent braking. Night visibility remains part of applicable scenarios. Sensor impacts require operator review and cannot call test phones. Try reduced flashing, playback speed and custom parameters. Positions use signed front-bumper distances. The 8 m zone stays occupied until the 4.5 m vehicle clears it. The schematic compresses long straights. Cameras start tracking 100 m before the entrance. Signals stand 12 m before it and are assumed visible upstream. These are demonstration settings, not surveyed sight distances. The display uses simulated ground truth even during camera failure, with measurements marked unavailable.
 2. **AI Video Analysis** shows recorded tracks and CSV samples from separate roundabouts. First playback transcodes to H.264. New inference accepts calibrated samples or a local MP4, MOV, WebM or AVI up to 250 MiB. Select the first 1–300 seconds. Uploads provide detection, track IDs, class confidence and trails only. Use a six-second or longer calibrated sample for motion history.
 3. **Evaluation and Reports** reads existing evaluation tables and the original six simulation runs from outputs. These runs predate the combined controller.
 4. The **About CurveGuard AI** section in reports outlines the architecture and deployment limits.

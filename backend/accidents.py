@@ -7,7 +7,8 @@ from typing import Literal
 import cv2
 import numpy as np
 from fastapi import HTTPException
-from pydantic import Field
+from . import cctv, voice
+from pydantic import Field, model_validator
 from . import emergency as ledger, video
 from .simulation import Schema
 from . import road_detector, incident_motion
@@ -33,6 +34,18 @@ class Analysis(Schema):
     limit_seconds: float|None=Field(None,gt=0,le=300)
     pre: int=Field(3,ge=0,le=30)
     post: int=Field(3,ge=0,le=30)
+    auto_demo: bool=False
+    voice_revision: str|None=Field(None,pattern=r"^[a-f0-9]{32}$",exclude=True)
+
+    @model_validator(mode="after")
+    def validate_demo(self):
+        if self.voice_revision and not self.auto_demo:
+            raise ValueError("Test calls require automated CCTV analysis")
+        if self.auto_demo and (self.source in ("synthetic","sensor") or self.method!="detector"
+                or self.limit_seconds is None or self.limit_seconds>30 or self.stride!=1
+                or self.threshold!=.5 or self.duration!=.5 or self.hits!=3):
+            raise ValueError("Use recorded CCTV, default detection settings and up to 30 seconds")
+        return self
 
 def model_status(load=True):
     weights=weights_path()
@@ -320,12 +333,19 @@ def analyze(cfg,job):
     loc=ledger.location(cfg.source) if cfg.source in video.CAMERAS else None
     cap=cv2.VideoCapture(str(source))
     verifier=Verify(cfg)
+    writer=None
+    if cfg.auto_demo:
+        if not isinstance(net,road_detector.Detector):
+            cap.release()
+            raise ValueError("RT-DETR required")
+        job.update(samples=[],device=net.device,model="RT-DETRv2 R50" if status["sha256"]==road_detector.V2_SHA else "RT-DETR R18")
     try:
         fps=cap.get(5)
         count=int(cap.get(7))
         if not 1<=fps<=120 or count<1:
             raise ValueError("Invalid clip")
         total=min(count,round(fps*cfg.limit_seconds)) if cfg.limit_seconds else count
+        job.update(fps=fps,total=total)
         for i in range(total):
             if job["cancel"]:
                 return
@@ -344,7 +364,7 @@ def analyze(cfg,job):
                 score=max((x["score"] for x in boxes),default=None)
                 vehicles=nearby(context.get(i,[]),boxes)
                 support=motion(vehicles)
-                state=verifier.step(t,score,support,gap=max(1,2*cfg.stride/fps))
+                state=verifier.step(t,score,() if cfg.auto_demo else support,gap=max(1,2*cfg.stride/fps))
             else:
                 rows=context.get(i,[]) if context else incident_motion.track_frame(frame)
                 vehicles=movement.step(t,rows)
@@ -366,16 +386,33 @@ def analyze(cfg,job):
             if boxes:
                 job["timeline"].append(dict(seconds=t,boxes=boxes,state=state,simulated=False))
             if state in ("HIGH_CONFIDENCE_CANDIDATE","SUSPECTED_MOTION"):
-                r=ledger.create(f"{cfg.source}-{job['method']}-{i}","camera",cfg.source,state,t,simulated=False,
+                if job["cancel"]:
+                    return
+                fingerprint=f"{cfg.source}-{job['method']}-{i}"
+                if cfg.auto_demo:
+                    fingerprint=("voice-test:"+job["id"]+":" if cfg.voice_revision else "cctv-demo:")+fingerprint
+                r=ledger.create(fingerprint,"camera",cfg.source,state,t,simulated=False,auto_demo=cfg.auto_demo,
                     support=support,observations=vehicles or None,
                     location_id=cfg.source if loc and not loc["demonstration"] and cfg.source in loc["devices"] else None,
                     confidence=score,detections=job["timeline"][-len(verifier.history):] if use_model else job["timeline"][-1:],
                     metadata=dict(model=status["sha256"] if use_model else None,method=job["method"],settings=cfg.model_dump()))
                 job["incidents"].append(r["id"])
+                if cfg.auto_demo:
+                    job["events"].append(dict(seconds=t,id=r["id"],score=score,status=r["status"],
+                        delivery=r["notification"]["delivery"],dispatch_id=r["notification"]["dispatch_id"]))
+                    if cfg.voice_revision and len(job["events"])==1 and not job["cancel"]:
+                        job["voice_status"]=voice.dispatch(cfg.voice_revision,r)
                 capture(r["id"],frame,boxes,source,t,cfg)
+            if cfg.auto_demo:
+                output=cctv.render(frame,boxes,t,bool(job["events"]))
+                if writer is None:
+                    writer=cctv.encoder(job,output)
+                writer.send(output.tobytes())
             job["elapsed_s"]=time.perf_counter()-start_clock
     finally:
         cap.release()
+        if writer is not None:
+            writer.close()
 
 def worker(cfg,job):
     try:
@@ -393,14 +430,16 @@ def worker(cfg,job):
 
 def start(cfg):
     synthetic=cfg.source in ("synthetic","sensor")
-    if not synthetic and cfg.method=="detector" and not model_status()["available"]:
+    if not synthetic and cfg.method=="detector" and not model_status(load=False)["available"]:
         raise HTTPException(503,"No approved accident model")
     if not synthetic and (cfg.source not in video.sources or not video.sources[cfg.source].is_file()):
         if cfg.method=="auto" and not model_status()["available"]:
             raise HTTPException(503,"No approved accident model or usable video")
         raise HTTPException(404,"Source unavailable")
+    if cfg.voice_revision:
+        voice.check(cfg.voice_revision)
     key=uuid.uuid4().hex
-    job=dict(id=key,synthetic=synthetic,state="queued",progress=0,cancel=False,timeline=[],incidents=[],events=[])
+    job=dict(id=key,synthetic=synthetic,auto_demo=cfg.auto_demo,state="queued",progress=0,cancel=False,timeline=[],incidents=[],events=[])
     jobs[key]=job
     video.pool.submit(worker,cfg,job)
     return job

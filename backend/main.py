@@ -31,8 +31,8 @@ def risk(scene:Scene)->dict:
     return assess(scene)
 
 @app.post("/api/simulate")
-def simulation(scene:Scene)->list[dict]:
-    return simulate(scene)
+def simulation(scene:Scene,sensor:bool=False)->list[dict]:
+    return simulate(scene,sensor)
 
 @app.get("/api/simulation-summary")
 def summary()->list[dict]:

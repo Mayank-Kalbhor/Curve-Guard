@@ -1,0 +1,41 @@
+.monitor{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.monitor-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+.monitor aside{display:grid;gap:15px;min-width:0}
+.monitor form,.health-filters,.test-path,.device-info dl{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.monitor form{margin:12px 0;align-items:end;grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+.monitor button:disabled{cursor:wait}
+.monitor .tone1{color:#09654e;background:#e5f6ee}
+.monitor .tone2{color:#a53326;background:#ffefeb}
+.monitor .tone3{color:#895007;background:#fff4d9}
+.health-filters button{padding:14px 18px;border:1px solid transparent;gap:10px}
+.health-filters .tone0{background:#e9eef5;color:#2b405d}
+.health-filters button:is([aria-pressed=true],:hover){border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.health-filters strong{margin-left:auto;font-size:24px}
+.monitor summary{cursor:pointer;font-size:14px;font-weight:600}
+.monitor summary::-webkit-details-marker{display:none}
+.device-line{border-top:1px solid #e7ebef}
+.device-line:first-of-type{margin-top:15px}
+.device-line summary{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:12px 0;overflow-wrap:anywhere}
+.device-line summary:hover,.log-title:hover{color:#15518a}
+.device-line[open] summary>svg,details[open]>.log-title svg:last-child{transform:rotate(180deg)}
+.device-icon{background:#f0f3f7;border-radius:9px;padding:10px;color:#3d566d}
+.device-line small{font-size:12px}
+.device-line small:not(.block){margin-left:6px}
+.health,.test-path span{font-size:12px;border-radius:6px;padding:4px 9px}
+.device-info{font-size:13px;background:#f7f9fb;border-radius:9px;padding:15px;margin-bottom:12px}
+.device-info dl{grid-template-columns:repeat(3,1fr);margin:12px 0}
+.device-info dt{color:#526275}
+.device-info dd{font-weight:600}
+.scenario-result{margin-top:18px;padding-top:14px;border-top:1px solid #dee4ea;font-size:14px}
+.scenario-result summary{margin-top:12px}
+.test-path{grid-template-columns:repeat(3,1fr);margin:16px 0;gap:4px}
+.test-path>div{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;font-weight:600;font-size:13px}
+.test-path span{padding:3px 5px}
+.device-log{max-height:270px;overflow:auto;font-size:13px;overflow-wrap:anywhere}
+.device-log>div{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;padding:8px 0;border-top:1px solid #dfe6ed}
+.device-log small{width:100%}
+.log-title{display:flex;gap:9px;align-items:center;margin-bottom:5px}
+.log-title svg:last-child{margin-left:auto}
+@media(max-width:1000px){.monitor-grid{grid-template-columns:1fr}.health-filters,.monitor form{grid-template-columns:1fr 1fr}.health-filters button{padding:9px;gap:6px}}
+@media(max-width:550px){.monitor section{padding:14px}.health-filters{gap:7px}.health-filters button{font-size:12px;text-align:left}.health-filters strong{font-size:19px}.device-line summary{gap:7px}.device-icon{padding:6px}.health{max-width:86px;text-align:center}.device-info dl{grid-template-columns:1fr 1fr}.monitor-grid{gap:12px}.monitor select{max-width:100%}.monitor form{grid-template-columns:1fr}}
+

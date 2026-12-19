@@ -1,4 +1,14 @@
-# Accident analysis · Batch 2.1
+# Accident analysis
+
+## Automated local demonstration
+
+In AI Video Analysis choose Accident Detection, select the recorded EGM intersection sample or a trusted upload and press Analyse CCTV. The default window is the first nine seconds. Select up to 30 seconds. The detector evaluates every frame. An accident-class box must beat the competing class and score at least 0.50. Three qualifying frames spanning at least 0.5 seconds with gaps of at most 1 second create a local simulated notification during analysis. Motion cues do not lower this threshold. No person needs to review the clip first. The model can miss collisions and produce false alarms.
+
+The player shows a silent H.264 rendering with source timestamps, model boxes and a mock dispatch marker. Amber ticks indicate positive frames. The raw score is the maximum accident query score before comparing with the other class. Use Show trigger frame, then Open Emergency SOS. The SQLite entry retains recorded provenance and MODEL_TRIGGERED_UNVERIFIED status. The local mock notification contains medical and police categories. By default no external service is contacted. Separately enabling [test phone calls](VOICE_TESTS.md) for a run authorizes Twilio calls to verified consenting test phones. Seeking or replaying never sends a notification. An identical sample, method and frame reuse the existing automatic record, including after resolution. Uploads have distinct source IDs.
+
+POST /api/accidents/analyze accepts auto_demo=true with detector settings and limit_seconds. GET /api/accidents/jobs/{job_id}/playback serves the completed recording. Jobs are in memory. Annotated previews remain in .runtime alongside local uploads and are separate from retained incident evidence. Run node frontend/check-cctv.mjs with the configured app, Edge, V2 and EGM installed.
+
+## Manual review and model provenance
 
 ## Model review
 

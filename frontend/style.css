@@ -46,7 +46,7 @@ nav button{white-space:nowrap;padding:9px 12px;font-size:13px}
 .atlas p{overflow-wrap:anywhere}
 @media(max-width:800px){nav{display:grid;grid-template-columns:1fr 1fr;width:100%}button,select,.pill{padding:9px;font-size:13px}main{padding-top:16px}section{padding:15px}select{max-width:100%}nav button{justify-content:center}input[type=file]{max-width:100%}}
 @media(max-width:800px){nav{display:flex}nav button{flex-shrink:0}.atlas section{padding:12px}}
-@media(min-width:980px){header nav{display:grid;grid-template-columns:repeat(5,1fr)}nav button{justify-content:flex-start}}
+@media(min-width:980px){header nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{justify-content:flex-start}}
 .control section{margin-top:18px}
 .control h2{font-size:19px}
 .control p{margin:8px 0 14px;color:#526175;line-height:1.55}
