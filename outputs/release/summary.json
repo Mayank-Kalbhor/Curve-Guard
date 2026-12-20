@@ -1,0 +1,28 @@
+{
+  "executed": 116,
+  "passed": 116,
+  "failed": [],
+  "skipped": 0,
+  "source": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0 \u00b7 https://www.openstreetmap.org/copyright",
+  "snapshot": "2026-12-19T10:16:49Z",
+  "ways": 403,
+  "candidates": 224,
+  "types": {
+    "Sharp curve": 149,
+    "Potential blind corner": 80,
+    "Consecutive curves": 53,
+    "Possible dead end": 76
+  },
+  "score_range": [
+    9.6,
+    40.03
+  ],
+  "completeness": {
+    "45": 224
+  },
+  "device_scenarios": 10,
+  "gps_alerts": 1,
+  "junctions": 553,
+  "nearby_pairs": 3,
+  "distinct_points": 224
+}
