@@ -19,6 +19,7 @@ async function api(path,data){
  if(!r.ok)throw Error(json.detail?.[0]?.msg||json.detail||'Request failed')
  return json
 }
+const hosted=import.meta.env.VITE_RENDER_DEMO==='true'
 const clean=s=>s.replaceAll('_',' ')
 const tabs=['Overview','Collision Prevention','AI Video Analysis','Emergency SOS','GeoRisk and Planner','Infrastructure Monitoring','Evaluation and Reports']
 function App(){
@@ -40,7 +41,7 @@ function App(){
  {query.trim()&&<div className="matches">{matches.length?matches.map(i=><button type="button" key={i} onClick={()=>go(i)}>{tabs[i]}</button>):<p>No matching section</p>}</div>}</form>
  <button className="menu" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>} Menu</button></div>
  <div className="band"><nav className={'wrap '+(menu?'expanded':'')} aria-label="Workspace">{tabs.map((t,i)=><button aria-label={t} key={t} aria-current={page===i} onClick={()=>go(i)}>{['Home','Collision Prevention','AI Video Analysis','Emergency SOS','GeoRisk & Planner','Infrastructure Monitoring','Reports'][i]}</button>)}</nav></div>
- <div className="notice"><div className="wrap"><Info/> Demonstration portal. Simulated equipment and recorded footage only.</div></div>
+ <div className="notice"><div className="wrap"><Info/> {hosted?'Private demo. Simulated equipment and saved metrics. Records are temporary. No phone calls.':'Demonstration portal. Simulated equipment and recorded footage only.'}</div></div>
  </header>
  <main className="wrap">{[<Overview api={api} open={go} inspect={key=>{focus(key);set(3)}}/>,<Demo inspect={key=>{focus(key);set(3)}}/>,<Analysis active={page===2} inspect={key=>{focus(key);set(3)}}/>,<Emergency api={api} initial={incident}/>,<GeoRisk api={api} initialPlan={planner}/>,<Sentinel api={api}/>,<Reports api={api}><About/></Reports>].map((p,i)=><div hidden={page!==i} key={i}>{(page===i||i===2)&&p}</div>)}</main></div>
 }
@@ -137,8 +138,8 @@ function Analysis({active,inspect}){
  }catch(e){fail(e.message)}finally{wait(false)}
  }
  const done=job?.state==='complete'
- return <div className="analysis"><h1>AI video analysis</h1><div className="flex flex-wrap gap-2 my-4"><button aria-current={!accident} onClick={()=>change(false)}>Vehicle Analysis</button><button aria-current={accident} onClick={()=>change(true)}>Accident Detection</button></div><div hidden={!accident}>{accident&&<CCTV api={api} inspect={inspect} visible={active}/>}</div><div ref={container} hidden={accident}><p>RoundaboutHD cameras cover separate roundabouts. No shared conflict geometry is available.</p>
- <div className="flex gap-2 my-5"><button aria-current={!view} onClick={()=>mode(false)}>Recorded results</button><button aria-current={view} onClick={()=>mode(true)}>New inference</button></div>
+ return <div className="analysis"><h1>AI video analysis</h1><div className="flex flex-wrap gap-2 my-4"><button aria-current={!accident} onClick={()=>change(false)}>Vehicle Analysis</button>{!hosted&&<button aria-current={accident} onClick={()=>change(true)}>Accident Detection</button>}</div><div hidden={!accident}>{accident&&<CCTV api={api} inspect={inspect} visible={active}/>}</div><div ref={container} hidden={accident}><p>RoundaboutHD cameras cover separate roundabouts. No shared conflict geometry is available.</p>
+ <div className="flex gap-2 my-5"><button aria-current={!view} onClick={()=>mode(false)}>Recorded results</button>{!hosted&&<button aria-current={view} onClick={()=>mode(true)}>New inference</button>}</div>
  {view?<><section><div className="row"><select aria-label="Source" value={source} disabled={busy} onChange={e=>pick(e.target.value)}>{videos.map(c=><option key={c} value={c}>Camera {c.slice(-2)} · calibrated sample</option>)}<option value="upload">Upload · tracking only</option></select>
  {source==='upload'&&<input type="file" accept=".mp4,.avi,.mov,.webm" onChange={e=>upload(e.target.files[0])}/>}
  <label>First <input type="number" min="1" max="300" value={seconds} onChange={e=>duration(+e.target.value)}/> seconds</label>
@@ -149,7 +150,7 @@ function Analysis({active,inspect}){
  {job&&<><progress className="w-full my-3" value={job.progress} max="100"/><b>{job.state} · {job.progress}% · {job.device} · {job.frames} frames · {job.observations} tracked observations</b><p>{job.history.join(' → ')}</p>{job.error}</>}</section>
  {done&&<div className="video-grid mt-4"><section><h2>New inference · {job.results.tracks} tracks</h2><p>{job.results.measurements} · {clean(job.results.visibility)}</p><p>Warnings · {job.results.warnings}</p><video controls src={'/api/media/'+job.id}/></section><Insights data={job.results.tables}/></div>}</>:<div className="video-grid">
  <section><div className="row"><h2>Recorded tracking · ByteTrack</h2><select aria-label="Camera" value={cam} onChange={e=>set(e.target.value)}>{['camera01','camera02'].map(c=><option key={c} value={c}>Camera {c.slice(-2)}</option>)}</select></div>
- <video controls preload="none" src={'/api/media/'+cam} onError={()=>fail('Playback unavailable. Open outputs/tracking/'+cam+'_optimized.mp4 locally.')}/><p>First playback converts the recording to H.264. Insights cover saved results and do not follow playback.</p></section><Insights data={data[cam]||{}}/></div>}
+ {hosted?<p className="mt-4">Saved measurements only. Video playback and new AI analysis are available in the local installation.</p>:<><video controls preload="none" src={'/api/media/'+cam} onError={()=>fail('Playback unavailable. Open outputs/tracking/'+cam+'_optimized.mp4 locally.')}/><p>First playback converts the recording to H.264. Insights cover saved results and do not follow playback.</p></>}</section><Insights data={data[cam]||{}}/></div>}
  {error&&<section role="alert">{error}</section>}</div></div>
 }
 function About(){

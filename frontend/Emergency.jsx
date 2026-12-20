@@ -99,7 +99,7 @@ export default function Emergency({api,initial}){
  <div className="flex flex-wrap items-center gap-3 my-3">
  <select aria-label="Analysis input" value={source} disabled={busy} onChange={e=>{pick(e.target.value);setJob(null)}}>
  <option value="synthetic">Blind corner collision</option><option value="sensor">Missing sensor exit</option>
- {model?.sample&&<option value="egm">Recorded CCTV · EGM</option>}<option value="camera01">Camera 01</option><option value="camera02">Camera 02</option><option value="upload">Upload video</option></select>
+ {import.meta.env.VITE_RENDER_DEMO!=='true'&&<>{model?.sample&&<option value="egm">Recorded CCTV · EGM</option>}<option value="camera01">Camera 01</option><option value="camera02">Camera 02</option><option value="upload">Upload video</option></>}</select>
  {source==='upload'&&<input type="file" disabled={busy} accept=".mp4,.mov,.avi,.webm" onChange={e=>upload(e.target.files[0])}/>}
  {real&&<select aria-label="Review method" disabled={busy} value={method} onChange={e=>mode(e.target.value)}>
  <option value="detector">Accident detector</option><option value="motion">Motion review</option></select>}

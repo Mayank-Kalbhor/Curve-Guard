@@ -13,6 +13,7 @@ function point(p){
  return p
 }
 export function CallHistory({api,incident}){
+ if(import.meta.env.VITE_RENDER_DEMO==='true')return null
  const [rows,set]=useState([]),[error,fail]=useState('')
  useEffect(()=>{
   let active=true,timer
@@ -34,6 +35,7 @@ export function CallHistory({api,incident}){
  <p>Completed calls do not confirm that a person heard the message.</p></section>
 }
 export default function Voice({api,busy,armed,arm,calling,simulation=false}){
+ if(import.meta.env.VITE_RENDER_DEMO==='true')return null
  const [form,set]=useState(blank),[saved,store]=useState(null),[error,fail]=useState(''),[saving,wait]=useState(false)
  useEffect(()=>{api('voice/settings',{}).then(v=>{store(v);if(v.config)set(v.config)}).catch(e=>fail(e.message))},[])
  function edit(x){arm(null);tell("");store(null);set({...form,...x,consent:false});fail('')}

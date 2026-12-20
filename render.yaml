@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: curveguard-surakshit-bharat
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    branch: render-demo
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORTAL_PASSWORD
+        generateValue: true
