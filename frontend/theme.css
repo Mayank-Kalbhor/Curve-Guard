@@ -1,98 +1,41 @@
-body{background:#f5f5f2;color:#222327;--accent:#d92036;--soft:#fff0f1}
-.console>header{background:transparent;border:0}
-.console .logo{width:46px;height:46px;padding:0;background:white;overflow:hidden;border-radius:22%;flex:none}
-.console .logo img{width:100%;transform:scale(1.53) translate(.4%,-.8%)}
+body{background:#f2f5fa;color:#182947;--accent:#143456;--soft:#eaf2ff}
+.console>header{background:white;border:0;padding:0}
+.console .logo{width:76px;height:76px;padding:0;background:white;overflow:hidden;border-radius:22%;flex:none}
+.console .logo img{width:100%;transform:scale(1.55)}
 .console nav{background:white;border-radius:18px;padding:8px;gap:5px}
-.console nav button{color:#505058;border:0;border-radius:11px}
+.console nav button{color:#344968;border:0;border-radius:11px}
 .console nav button:hover{color:var(--accent);background:var(--soft)}
-.console nav button[aria-current=true],.console button.primary,.console .sos-queue button[aria-current=true]{background:var(--accent);color:white;border-color:transparent;box-shadow:0 4px 12px #e326401f}
-.console button.primary:hover{background:#b91930}
+.console nav button[aria-current=true],.console button.primary,.console .sos-queue button[aria-current=true]{background:var(--accent);color:white;border-color:transparent;box-shadow:0 4px 12px #1939791f}
+.console button.primary:hover{background:#214ba4}
 .console button{transition:background-color .2s,color .2s,box-shadow .2s,transform .18s,border-color .2s}
-.console button:enabled:hover{transform:translateY(-2px);box-shadow:0 5px 14px #39222418}
+.console button:enabled:hover{transform:translateY(-2px);box-shadow:0 5px 14px #18336818}
 .console button:enabled:active{transform:scale(.97)}
-.console :focus-visible{outline:3px solid #b71532;outline-offset:2px}
+.console :focus-visible{outline:3px solid #2454bd;outline-offset:2px}
 .console input{accent-color:var(--accent)}
-.console section:not(.alert),.console .panel{border-radius:20px;border-color:#ebebe8;box-shadow:0 4px 16px #28242204}
+.console section:not(.alert),.console .panel{border-radius:8px;border-color:#dce5f3;box-shadow:0 4px 16px #18336808}
 .console h1{font-weight:600;letter-spacing:-.045em}
-.console main>div:not([hidden]),.route-copy>div[key],.console details[open]>:not(summary){animation:appear .28s ease-out}
+.console main>div:not([hidden]),.console details[open]>:not(summary){animation:appear .28s ease-out}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}}
-.rail-toggle{display:none}
-@media(min-width:1100px){
- .console{display:grid;grid-template-columns:252px minmax(0,1fr);gap:22px;padding:0 24px;transition:grid-template-columns .28s}
- .console.compact{grid-template-columns:66px minmax(0,1fr)}
- .console>header{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0}
- .console>header .wrap{width:100%;gap:20px 4px}
- .console main.wrap{width:100%;max-width:1480px;margin:0 auto}
- .console nav{display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
- .console nav button{padding:14px 11px;gap:10px}
- .rail-toggle{display:flex;background:transparent;border:0;padding:8px}
- .compact header .logo+div,.compact nav span{display:none}
- .compact>header .wrap,.compact nav button{justify-content:center}
-}
-@media(max-width:1099px){.console nav{display:flex}.console nav button{flex:none}.console>header{padding-bottom:0}}
-.control .metrics{background:none;border:none;box-shadow:none!important;gap:14px;padding:0;overflow:visible}
-.control .metrics button{border-radius:18px;padding:18px;gap:6px;text-align:left}
-.control .metrics span{display:flex;width:100%;justify-content:space-between;align-items:center;font-weight:500}
-.metrics span svg{transform:rotate(-45deg);transition:transform .2s}
-.metrics button:hover svg{transform:none}
-.control .metrics button:hover{background:#fff;color:var(--accent)}
-.control .metrics button:last-child{background:linear-gradient(125deg,#eb263a,#ce192e);color:white}
-.control .metrics button:last-child small{color:white}
-.control .figure,.control .pill svg{color:var(--accent)}
-.overviewGrid section{height:calc(100% - 18px)}
-.overviewGrid h2{margin-bottom:10px}
-.overviewGrid button{border-radius:20px;color:var(--accent);border-color:#fac5cb}
-.overviewGrid button:hover{background:var(--soft)}
-.route-preview{position:relative;isolation:isolate;background:white}
-.street-grid{position:absolute;inset:-55%;transform:rotate(-21deg);background:
- linear-gradient(67deg,transparent 48%,white 48% 52%,transparent 52%) 0 0/340px 220px,
- repeating-linear-gradient(95deg,transparent 0 62px,#fff 62px 69px),
- repeating-linear-gradient(0deg,transparent 0 35px,#fff 35px 42px),
- radial-gradient(ellipse 12% 29% at 62% 50%,#ffdadc,transparent),#f0f0ef;z-index:-2}
-.route-line{position:absolute;inset:0;color:#ef3044}
-.route-line svg{width:100%;height:100%}
-.trace{stroke-dasharray:1100;animation:draw 1.15s ease-out}
-@keyframes draw{from{stroke-dashoffset:1100}}
-.route-line button{position:absolute;translate:-50% -50%;border-radius:50%;width:34px;height:34px;padding:0;justify-content:center;background:white;color:var(--accent);border:2px solid}
-.route-line button[aria-pressed=true]{background:var(--accent);color:white;box-shadow:0 0 0 8px #ff30452b}
-.route-line small{position:absolute;bottom:12px;right:18px;background:white;border-radius:16px;padding:2px 10px}
-.route-copy{position:relative;width:min(34%,310px);padding:8px 0}
-.route-copy:before{content:"";position:absolute;inset:-40px -20% -40px -30px;background:linear-gradient(90deg,white 65%,transparent);z-index:-1}
-.route-copy button{border-radius:25px}
-.route-copy button[aria-pressed]{padding:5px 11px;font-size:12px}
-.route-copy button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:#ffa7b0}
-.route-copy>div:last-child{animation:appear .3s}
-.control .route-copy h2{font-size:25px;margin-top:16px}
-.route-copy p{min-height:41px}
-@media(max-width:800px){
- .control .metrics{gap:9px}
- .control .metrics button{padding:12px}
- .route-copy{width:100%;background:white;padding:16px}
- .route-copy:before{display:none}
- .control .route-preview{padding:0 0 145px}
- .route-line{inset:auto 0 0 -42%;height:145px}
- .route-copy p{min-height:0}
-}
 @media(prefers-reduced-motion:reduce){
  .console,.console *{transition:none!important;animation:none!important}
  .console button:enabled:is(:hover,:active){transform:none}
 }
 
-.console .reports .health-filters button{background:white;color:#343438;border:1px solid #eeeae9;border-radius:16px}
+.console .reports .health-filters button{background:white;color:#1c3665;border:1px solid #d9e3f3;border-radius:16px}
 .console .reports .health-filters button svg,.console .reports .health-filters button strong{color:var(--accent)}
 .console .reports .health-filters button[aria-pressed=true],.console :is(.analysis,.reports) button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:white}
 .console .reports .health-filters button[aria-pressed=true] :is(svg,strong){color:white}
-.console :is(.analysis,.reports) select{border-color:#e6d9db;background:white;max-width:100%}
+.console :is(.analysis,.reports) select{border-color:#b7c9e5;background:white;max-width:100%}
 .console :is(.analysis,.reports) select:hover{border-color:var(--accent)}
 .video-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
 .video-grid video{aspect-ratio:16/9;max-height:48vh}
 .analysis>div.flex,.analysis>div>div.flex{margin:12px 0;flex-wrap:wrap}
 .insights select{width:100%;margin:12px 0 6px}
 .insight-scroll{overflow:auto;max-height:310px;animation:appear .25s ease-out}
-.insight-scroll th{position:sticky;top:0;background:#fff2f3}
+.insight-scroll th{position:sticky;top:0;background:#edf4ff}
 .visual-bars{display:grid;gap:13px;padding:12px 6px 8px 0;font-size:13px}
 .visual-bars b,.agreement b{color:var(--accent)}
-.visual-bars .report-track div{background:linear-gradient(90deg,#fc7780,var(--accent));height:7px;animation:grow .45s ease-out;transform-origin:left}
+.visual-bars .report-track div{background:linear-gradient(90deg,#5695e8,var(--accent));height:7px;animation:grow .45s ease-out;transform-origin:left}
 @keyframes grow{from{transform:scaleX(0)}}
 .positions{width:100%;max-height:226px;background:radial-gradient(#dadada 1px,transparent 1px) 0 0/16px 16px;margin:12px 0}
 .agreement{display:flex;align-items:center;gap:14px;font-size:14px;margin-top:12px}
@@ -100,3 +43,72 @@ body{background:#f5f5f2;color:#222327;--accent:#d92036;--soft:#fff0f1}
 .agreement b{background:conic-gradient(var(--accent) var(--share),#eee 0);padding:8px}
 .agreement span{background:white;width:74px;height:74px}
 @media(max-width:900px){.video-grid{grid-template-columns:minmax(0,1fr)}.insight-scroll{max-height:250px}}
+
+.console :is(h1,h2),.console>header strong{color:var(--accent)}
+.console button:not(:hover):not(.primary):not([aria-current=true]):not([aria-pressed=true]):not([class*="tone"]){border-color:#b7c9e5}
+.console .route-line button:not([aria-pressed=true]){border-color:currentColor}
+.console .health-filters button[aria-pressed=true]{background:var(--accent);color:white}
+.console progress{accent-color:var(--accent)}
+
+.utility{background:#233746;color:white;font-size:13px}
+.utility button,.utility button:hover{border:0;color:white;background:transparent;padding:6px 10px;border-radius:0}
+.utility button[aria-pressed=true]{background:#41596d}
+.mast,.mast form,.notice .wrap,.totals,.desk,.banner{display:flex;align-items:center;gap:17px}
+.mast{padding:16px 0}
+.identity{color:#304761;font-size:15px}
+.identity strong{display:block;font-size:clamp(21px,2.2vw,29px);letter-spacing:-.55px;line-height:1.35}
+.mast form{position:relative;margin-left:auto;border:1px solid #bacada;border-radius:6px;padding:11px 14px;gap:9px}
+.mast input{width:185px;min-width:0;cursor:text}
+.matches{position:absolute;top:105%;left:0;right:0;z-index:1200;background:white;box-shadow:0 6px 20px #18334830;padding:5px}
+.matches button{width:100%;text-align:left;border:none}
+.menu{display:none}
+.band{background:var(--accent);border-top:4px solid #eea238}
+.console .band nav{background:transparent;padding:0;gap:0;display:flex;border-radius:0}
+.console .band nav button{background:transparent;color:white;justify-content:center;flex:auto;padding:15px 9px;border-radius:0;font-size:14px;font-weight:500}
+.console .band nav button:is(:hover,[aria-current=true]){background:#244e78;box-shadow:inset 0 -4px #ffb443;transform:none}
+.notice{background:#e7edf4;padding:9px 0;font-size:13px}
+.notice .wrap{gap:9px}
+.notice svg{width:16px;height:16px;flex:none}
+.console main{padding-top:20px}
+.console .banner{padding:0;justify-content:space-between}
+.banner>div{padding:21px 28px}
+.banner span{color:#944b04;font-size:17px;font-weight:600}
+.banner h1{font-size:clamp(24px,2.6vw,34px)}
+.banner button{margin-top:14px}
+.banner img{width:54%;object-fit:cover;align-self:stretch;min-height:190px}
+.totals,.desk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:17px;align-items:stretch}
+.totals button,.operations .work{color:var(--accent);text-align:left;gap:13px;padding:16px;font-weight:500}
+.totals button:hover,.operations .work:hover{background:var(--soft)}
+.totals svg:first-child{background:#ecf3fa;width:43px;height:43px;padding:10px;border-radius:50%;flex:none}
+.totals strong{display:block;font-size:24px}
+.operations svg:last-child{margin-left:auto;flex:none}
+.desk{grid-template-columns:1.4fr 1fr}
+.desk h2{padding:7px 0 12px}
+.desk .row button{border:none;padding:7px}
+.operations .work{width:100%;border:none;border-top:1px solid #dbe3eb;border-radius:0;padding:12px 4px;font-weight:600}
+.work span:first-child{flex:1;overflow-wrap:anywhere}
+.work small{display:block}
+@media(max-width:1050px){
+ .totals{grid-template-columns:1fr 1fr}
+ .menu{display:flex}
+ .console .band nav{display:none}
+ .console .band nav.expanded{display:grid;grid-template-columns:1fr 1fr}
+ .console .band nav button{white-space:normal}
+ .mast input{width:125px}
+}
+@media(max-width:760px){
+ .mast{flex-wrap:wrap;gap:10px;padding:10px 0}
+ .identity{width:calc(100% - 68px);font-size:12px}
+ .identity strong{font-size:clamp(15px,4vw,20px)}
+ .console .logo{width:54px;height:54px}
+ .english,.banner img,.totals svg:last-child{display:none}
+ .mast form{flex:1;padding:7px}
+ .mast input{width:100%}
+ .desk{grid-template-columns:minmax(0,1fr)}
+ .totals,.desk{gap:9px;margin-top:10px}
+ .totals button{padding:10px;gap:6px;font-size:12px}
+ .totals svg:first-child{width:25px;height:25px;padding:4px}
+ .banner>div{padding:16px}
+ .utility .row{gap:0}
+ .utility button{padding:6px}
+}

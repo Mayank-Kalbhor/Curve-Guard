@@ -85,10 +85,10 @@ function Details({h,tier,register}){
  </section>
 }
 
-export function GeoRisk({api}){
+export function GeoRisk({api,initialPlan=false}){
  const [data,set]=useState(null),[selected,select]=useState(null),[filter,choose]=useState(''),[error,fail]=useState('')
  const [query,update]=useState({mode:'offline',name:'Jabalpur',radius:1200})
- const [planning,toggle]=useState(false),[req,edit]=useState(base),[alt,setAlt]=useState(1000000)
+ const [planning,toggle]=useState(initialPlan),[req,edit]=useState(base),[alt,setAlt]=useState(1000000)
  const [plan,save]=useState(null),[compare,setCompare]=useState(null),[tier,recommend]=useState(null)
  const [loading,wait]=useState(false),[cache,list]=useState([])
  async function load(q){

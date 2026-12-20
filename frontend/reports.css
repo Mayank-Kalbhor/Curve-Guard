@@ -1,6 +1,6 @@
 .reports-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px;align-items:start}
 .reports .health-filters button{text-align:left}
-.reports .health-filters button[aria-pressed=true]{background:#192331;color:white;border-color:#192331}
+.reports .health-filters button[aria-pressed=true]{background:#172f69;color:white;border-color:#172f69}
 .reports .health-filters small{color:inherit;font-size:12px}
 .reports .health-filters strong{white-space:nowrap;font-size:21px}
 .report-case{border-top:1px solid #e2e7ec}

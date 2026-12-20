@@ -15,9 +15,9 @@
  gap:5px;
  padding:14px;
 }
-.sos-list button:is(:hover,[aria-pressed=true]) {background:#f0f7ff;color:#172536;border-color:#4680bf}
+.sos-list button:is(:hover,[aria-pressed=true]) {background:#f0f7ff;color:#172f69;border-color:#4680bf}
 .sos-list small {font-weight:400;color:#52647a}
-.sos-queue [aria-current=true] {background:#172536;color:white}
+.sos-queue [aria-current=true] {background:#172f69;color:white}
 .sos-state {font-size:13px;background:#e1ecfa;color:#244f80;padding:4px 10px;border-radius:20px}
 .sos-next {padding:18px;background:#f4f7fb;border-radius:12px;margin-bottom:18px}
 .sos-next label {cursor:pointer;text-transform:capitalize}

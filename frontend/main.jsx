@@ -11,7 +11,7 @@ import Overview from './Overview'
 import Road from './Road'
 import './style.css'
 import './theme.css'
-import {PanelLeft} from 'lucide-react'
+import {Search,Menu,X} from 'lucide-react'
 
 async function api(path,data){
  const r=await fetch('/api/'+path,data===undefined?{}:data instanceof FormData?{method:'POST',body:data}:{method:'POST',headers:{'Content-Type':'application/json','x-curve-demo':'local-operator'},body:JSON.stringify(data)})
@@ -23,13 +23,26 @@ const clean=s=>s.replaceAll('_',' ')
 const tabs=['Overview','Collision Prevention','AI Video Analysis','Emergency SOS','GeoRisk and Planner','Infrastructure Monitoring','Evaluation and Reports']
 function App(){
  const [page,set]=state(0),[incident,focus]=state(null)
- const [compact,collapse]=state(false)
+ const [menu,toggle]=state(false),[query,search]=state(''),[size,resize]=state(100)
+ const terms=['home dashboard','simulation warning radar sensors','camera accident cctv footage','incident review alerts response calls','map budget sites hazards','devices faults health','export tests metrics']
+ const matches=tabs.map((t,i)=>i).filter(i=>(tabs[i]+' '+terms[i]).toLowerCase().includes(query.trim().toLowerCase()))
+ const [planner,plan]=state(false)
+ function go(i,planning=false){plan(planning);focus(null);set(i);toggle(false);search('')}
  effect(()=>{window.scrollTo(0,0)},[page])
- return <div className={compact?'console compact':'console'}><header><div className="wrap flex items-center justify-between flex-wrap gap-3">
- <div className="flex items-center gap-3"><div className="logo"><img src="/curveguard.png" alt="CurveGuard" /></div><div><strong className="text-xl tracking-tight">CurveGuard AI</strong><div className="text-xs text-slate-500">Predict. Warn. Protect.</div></div></div>
- <button className="rail-toggle" aria-label={compact?'Expand navigation':'Collapse navigation'} onClick={()=>collapse(!compact)}><PanelLeft/></button>
- <nav aria-label="Workspace">{tabs.map((t,i)=>{const Icon=[Activity,Shield,Video,Siren,MapPinned,Server,ChartColumn][i];return <button title={t} aria-label={t} key={t} aria-current={page===i} onClick={()=>{focus(null);set(i)}}><Icon size={17}/><span>{t}</span></button>})}</nav></div></header>
- <main className="wrap">{[<Overview api={api} open={i=>{focus(null);set(i)}}/>,<Demo inspect={key=>{focus(key);set(3)}}/>,<Analysis active={page===2} inspect={key=>{focus(key);set(3)}}/>,<Emergency api={api} initial={incident}/>,<GeoRisk api={api}/>,<Sentinel api={api}/>,<Reports api={api}><About/></Reports>].map((p,i)=><div hidden={page!==i} key={i}>{(page===i||i===2)&&p}</div>)}</main></div>
+ return <div className="console" style={{zoom:size/100}}><header>
+ <div className="utility"><div className="wrap row"><span><span lang="hi">भारत में सड़क सुरक्षा</span> <span className="english"> / Road Safety in India</span></span>
+ <div className="flex">{[90,100,110].map((v,i)=><button key={v} aria-label={'Page size '+v+'%'} aria-pressed={v===size} onClick={()=>resize(v)}>{['A−','A','A+'][i]}</button>)}</div></div></div>
+ <div className="wrap mast">
+ <div className="logo"><img src="/surakshit.jpeg" alt=""/></div>
+ <div className="identity"><span lang="hi">सुरक्षित सड़कें, सुरक्षित भारत</span><strong>CurveGuard — Surakshit Bharat</strong><span>Road Safety Operations Portal</span></div>
+ <form role="search" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))search('')}} onSubmit={e=>{e.preventDefault();if(matches.length)go(matches[0])}}>
+ <Search size={19}/><input type="search" aria-label="Search portal" placeholder="Search portal" value={query} onChange={e=>search(e.target.value)} onKeyDown={e=>{if(e.key==='Escape')search('')}}/>
+ {query.trim()&&<div className="matches">{matches.length?matches.map(i=><button type="button" key={i} onClick={()=>go(i)}>{tabs[i]}</button>):<p>No matching section</p>}</div>}</form>
+ <button className="menu" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>} Menu</button></div>
+ <div className="band"><nav className={'wrap '+(menu?'expanded':'')} aria-label="Workspace">{tabs.map((t,i)=><button aria-label={t} key={t} aria-current={page===i} onClick={()=>go(i)}>{['Home','Collision Prevention','AI Video Analysis','Emergency SOS','GeoRisk & Planner','Infrastructure Monitoring','Reports'][i]}</button>)}</nav></div>
+ <div className="notice"><div className="wrap"><Info/> Demonstration portal. Simulated equipment and recorded footage only.</div></div>
+ </header>
+ <main className="wrap">{[<Overview api={api} open={go} inspect={key=>{focus(key);set(3)}}/>,<Demo inspect={key=>{focus(key);set(3)}}/>,<Analysis active={page===2} inspect={key=>{focus(key);set(3)}}/>,<Emergency api={api} initial={incident}/>,<GeoRisk api={api} initialPlan={planner}/>,<Sentinel api={api}/>,<Reports api={api}><About/></Reports>].map((p,i)=><div hidden={page!==i} key={i}>{(page===i||i===2)&&p}</div>)}</main></div>
 }
 const outcomes={11:'impact',12:'brake'}
 function Demo({inspect}){

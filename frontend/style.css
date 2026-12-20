@@ -1,21 +1,21 @@
 @import "tailwindcss";
 @theme{--font-sans: "Segoe UI",Arial,sans-serif}
-body{background:#f7f8fa;color:#192331;font-size:15px}
+body{background:#f7f8fa;color:#172f69;font-size:15px}
 .wrap{width:min(1220px,94%);margin:auto}
 header{background:white;border-bottom:1px solid #dee2e7;padding:18px 0}
 main{padding:30px 0 50px}
 nav,.row,button,.pill,.logo{display:flex;align-items:center;gap:8px}
 nav,.row{flex-wrap:wrap}
 .row{justify-content:space-between}
-.logo{background:#ffba35;border-radius:12px;padding:9px}
+.logo{background:#172f69;border-radius:12px;padding:9px}
 button,select,.pill,input[type=number]{border:1px solid #dce0e6;border-radius:9px;background:white;padding:10px 15px;font-weight:600;font-size:14px}
-button,select,input{cursor:pointer;accent-color:#df900b}
-button:hover,button[aria-current=true],.primary{background:#192331;color:white;border-color:#192331}
-.primary:hover{background:#384557}
+button,select,input{cursor:pointer;accent-color:#244ba5}
+button:hover,button[aria-current=true],.primary{background:#172f69;color:white;border-color:#172f69}
+.primary:hover{background:#214ba4}
 button:disabled{opacity:.5}
 nav button{border-color:transparent;color:#576272}
 button svg,.pill svg{width:17px;height:17px}
-.pill svg{color:#c77e04}
+.pill svg{color:#244ba5}
 input[type=number]{width:78px;padding:6px}
 input[type=file]::file-selector-button{background:#e9edf1;border-radius:7px;padding:8px;margin-right:8px}
 section,.panel{background:white;border:1px solid #dfe3e7;border-radius:16px;overflow:hidden;min-width:0;box-shadow:0 2px 4px #15274004}

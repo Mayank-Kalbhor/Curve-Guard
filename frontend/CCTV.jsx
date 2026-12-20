@@ -61,6 +61,13 @@ export default function CCTV({api,inspect,visible}){
   }catch(e){fail(e.message)}finally{wait(false);mark(false)}
  }
  const done=job?.state==='complete'
+ const preview=source==='egm'&&model?.sample&&!done
+ useEffect(()=>{
+  const video=player.current
+  if(!video||!visible)return
+  if(preview&&busy)video.currentTime=0
+  if(done||(preview&&busy))video.play().catch(()=>{})
+ },[done,preview,busy])
  const sample=job?.samples?.[Math.min(job.samples.length-1,Math.floor(time*job.fps+.001))]
  const jump=t=>{if(player.current){player.current.pause();player.current.currentTime=t+.25/job.fps;clock(t)}}
  const hits=job?.timeline||[]
@@ -83,6 +90,12 @@ export default function CCTV({api,inspect,visible}){
  <p className="mt-2">Three accident detections at 50% or higher over at least 0.5 s trigger a mock medical and police notification during analysis. Gaps over 1 s restart the count. Phone calls require separate opt-in above.</p>
  {error&&<p role="alert" className="text-red-800">{error}</p>}</section>
  {job?.voice_status&&<section role="status">{job.voice_status}<CallHistory api={api} incident={trigger?.id}/></section>}
+ {preview&&<section>
+ <div className="row"><h2>Original CCTV footage</h2><small>{busy?'Preview loops until the AI replay is ready':'Preview without detection boxes'}</small></div>
+ <video ref={player} controls muted playsInline preload="auto" loop={busy} aria-label="Original CCTV" src="/egm-preview.mp4"
+ onTimeUpdate={e=>{const v=e.currentTarget;if(busy&&v.currentTime>=seconds&&!v.paused)v.currentTime=0}}
+ onError={()=>fail('Sample preview unavailable. You can still run detection.')}/>
+ </section>}
  {job&&<div className="grid lg:grid-cols-[2fr_1fr] gap-4 items-start">
  <section className="min-w-0"><div className="row"><h2>{done?'Annotated playback':busy&&!job.frames?job.state==='queued'?'Waiting for detector':job.device?'Reading first frame':'Loading detector':busy?'Analysing CCTV':job.state}</h2>
  <span className="tabular-nums">{busy&&elapsed+' s elapsed'} {(!busy||job.frames>0)&&((busy?' · ':'')+(job.frames||0)+' frames · '+job.progress+'%')}</span></div>

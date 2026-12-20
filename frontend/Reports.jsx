@@ -92,6 +92,6 @@ export default function Reports({api,children}){
  <p>{['IDF1 measures tracking identity consistency. Higher is better.','Reference speeds use annotations and shared calibration.','Hybrid model error by forecast time. Smaller values are better.'][measure]}</p>
  <div className="insight-scroll" key={camera+measure+tableMode}>
  {tableMode?<Metrics rows={values}/>:<Visual name={['Tracking','Agreement','Error'][measure]} rows={values}/>}</div></section></aside></div>
- <section><details><summary>About CurveGuard AI and evaluation limits</summary><p className="mt-3">These checks cannot establish crash prevention. Recorded accident detection has produced false alarms and missed collisions.</p>{children}</details></section>
+ <section><details><summary>About CurveGuard — Surakshit Bharat and evaluation limits</summary><p className="mt-3">These checks cannot establish crash prevention. Recorded accident detection has produced false alarms and missed collisions.</p>{children}</details></section>
  </div>
 }
